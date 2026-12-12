@@ -1,0 +1,4158 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ТГП, Экономика и ИГПЗС · Подготовка к экзаменам</title>
+  <style>
+    /* ==========================================================================
+       1. ЦВЕТОВЫЕ ТОКЕНЫ И ЕДИНАЯ ТИПОГРАФИКА (СВЕТЛАЯ / ТЁМНАЯ + ПАЛИТРЫ)
+       ========================================================================== */
+    :root {
+      --radius-xl: 20px;
+      --radius-lg: 16px;
+      --radius-md: 12px;
+      --radius-sm: 8px;
+      --radius-pill: 999px;
+
+      /* Единый шрифтовой стек во всём приложении */
+      --font-sans: "Calibri", "Carlito", "Segoe UI", Arial, sans-serif;
+      --font-serif: "Georgia", "Cambria", "Times New Roman", serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+
+      --transition-fast: 0.16s ease;
+      --transition-med: 0.24s ease;
+
+      /* Палитра 1: ТГП · 100 — Кремово-мохово-терракотовая (светлая тема) */
+      --bg-page: #f6f2ea;
+      --bg-surface: #fffdf9;
+      --bg-surface-2: #ede8dc;
+      --bg-surface-3: #e2dcd0;
+      --bg-code: #f2ede2;
+      --text-main: #232822;
+      --text-muted: #556156;
+      --text-faint: #7f8a7f;
+      --border-subtle: #dcd5c6;
+      --border-strong: #c2b8a5;
+
+      --accent: #4f6d52;
+      --accent-hover: #3e5840;
+      --accent-soft: rgba(79, 109, 82, 0.13);
+      --accent-text: #ffffff;
+
+      --accent-2: #c4623a;
+      --accent-2-soft: rgba(196, 98, 58, 0.14);
+      --accent-2-text: #7c3518;
+
+      --ok-bg: rgba(22, 163, 74, 0.13);
+      --ok-border: rgba(22, 163, 74, 0.42);
+      --ok-text: #15803d;
+
+      --err-bg: rgba(220, 38, 38, 0.12);
+      --err-border: rgba(220, 38, 38, 0.4);
+      --err-text: #b91c1c;
+
+      --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 8px 24px rgba(15, 23, 42, 0.08);
+      --shadow-lg: 0 16px 40px rgba(15, 23, 42, 0.14);
+    }
+
+    /* Тёмная тема для ТГП */
+    :root[data-theme="dark"] {
+      --bg-page: #141713;
+      --bg-surface: #1d221c;
+      --bg-surface-2: #262d24;
+      --bg-surface-3: #313a2e;
+      --bg-code: #181c17;
+      --text-main: #f3ede2;
+      --text-muted: #b5bdb0;
+      --text-faint: #818b7d;
+      --border-subtle: #333c30;
+      --border-strong: #475343;
+
+      --accent: #82a885;
+      --accent-hover: #6c936f;
+      --accent-soft: rgba(130, 168, 133, 0.16);
+      --accent-text: #101811;
+
+      --accent-2: #e07a52;
+      --accent-2-soft: rgba(224, 122, 82, 0.17);
+      --accent-2-text: #ffd6c4;
+
+      --ok-bg: rgba(34, 197, 94, 0.16);
+      --ok-border: rgba(34, 197, 94, 0.45);
+      --ok-text: #4ade80;
+
+      --err-bg: rgba(248, 113, 113, 0.15);
+      --err-border: rgba(248, 113, 113, 0.45);
+      --err-text: #f87171;
+
+      --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.28);
+      --shadow-md: 0 10px 28px rgba(0, 0, 0, 0.38);
+      --shadow-lg: 0 18px 44px rgba(0, 0, 0, 0.5);
+    }
+
+    /* Палитра 2: Экономика · 85 — Сине-голубая и оранжевая палитра (светлая) */
+    :root[data-subject="econ"] {
+      --bg-page: #f2f7fc;
+      --bg-surface: #ffffff;
+      --bg-surface-2: #e7f1fa;
+      --bg-surface-3: #d9e9f7;
+      --bg-code: #edf4fb;
+      --text-main: #0f2036;
+      --text-muted: #425c7a;
+      --text-faint: #6c87a6;
+      --border-subtle: #cde0f2;
+      --border-strong: #a7c7e6;
+
+      --accent: #0284c7;
+      --accent-hover: #0369a1;
+      --accent-soft: rgba(2, 132, 199, 0.12);
+      --accent-text: #ffffff;
+
+      --accent-2: #ea580c;
+      --accent-2-soft: rgba(234, 88, 12, 0.13);
+      --accent-2-text: #9a3412;
+
+      --shadow-sm: 0 2px 8px rgba(2, 132, 199, 0.06);
+      --shadow-md: 0 8px 24px rgba(15, 32, 54, 0.08);
+    }
+
+    /* Палитра 2: Экономика · 85 — Сине-голубая и оранжевая палитра (тёмная) */
+    :root[data-subject="econ"][data-theme="dark"] {
+      --bg-page: #091320;
+      --bg-surface: #0f1e32;
+      --bg-surface-2: #162943;
+      --bg-surface-3: #1e3759;
+      --bg-code: #0b1726;
+      --text-main: #e8f2fc;
+      --text-muted: #93b0d1;
+      --text-faint: #627f9e;
+      --border-subtle: #1e3552;
+      --border-strong: #2c4c75;
+
+      --accent: #38bdf8;
+      --accent-hover: #0ea5e9;
+      --accent-soft: rgba(56, 189, 248, 0.15);
+      --accent-text: #051829;
+
+      --accent-2: #fb923c;
+      --accent-2-soft: rgba(251, 146, 60, 0.16);
+      --accent-2-text: #fed7aa;
+    }
+
+    /* Палитра 3: ИГПЗС · 36 — Оранжево-коричневая палитра (светлая) */
+    :root[data-subject="igpzs"] {
+      --bg-page: #faf5f0;
+      --bg-surface: #ffffff;
+      --bg-surface-2: #f4eae0;
+      --bg-surface-3: #eadccb;
+      --bg-code: #f6ede4;
+      --text-main: #29180d;
+      --text-muted: #664732;
+      --text-faint: #916e55;
+      --border-subtle: #e5d2bf;
+      --border-strong: #cfb295;
+
+      --accent: #c2410c;
+      --accent-hover: #9a3412;
+      --accent-soft: rgba(194, 65, 12, 0.12);
+      --accent-text: #ffffff;
+
+      --accent-2: #78350f;
+      --accent-2-soft: rgba(120, 53, 15, 0.13);
+      --accent-2-text: #5c2608;
+
+      --shadow-sm: 0 2px 8px rgba(120, 53, 15, 0.06);
+      --shadow-md: 0 8px 24px rgba(41, 24, 13, 0.08);
+    }
+
+    /* Палитра 3: ИГПЗС · 36 — Оранжево-коричневая палитра (тёмная) */
+    :root[data-subject="igpzs"][data-theme="dark"] {
+      --bg-page: #170e09;
+      --bg-surface: #24160f;
+      --bg-surface-2: #311e14;
+      --bg-surface-3: #40281b;
+      --bg-code: #1b100b;
+      --text-main: #f9efe7;
+      --text-muted: #cbb09c;
+      --text-faint: #967761;
+      --border-subtle: #3d261a;
+      --border-strong: #573726;
+
+      --accent: #f97316;
+      --accent-hover: #ea580c;
+      --accent-soft: rgba(249, 115, 22, 0.16);
+      --accent-text: #230d02;
+
+      --accent-2: #d69e76;
+      --accent-2-soft: rgba(214, 158, 118, 0.16);
+      --accent-2-text: #f5d8c2;
+    }
+
+    /* Палитра 4: Расписание и контакты — Светло-фиолетовая палитра (светлая) */
+    :root[data-subject="schedule"] {
+      --bg-page: #f7f4fc;
+      --bg-surface: #ffffff;
+      --bg-surface-2: #efe9fa;
+      --bg-surface-3: #e3daf5;
+      --bg-code: #f3effc;
+      --text-main: #221638;
+      --text-muted: #58437a;
+      --text-faint: #7d689e;
+      --border-subtle: #dcd0f2;
+      --border-strong: #bface3;
+
+      --accent: #7c3aed;
+      --accent-hover: #6d28d9;
+      --accent-soft: rgba(124, 58, 237, 0.12);
+      --accent-text: #ffffff;
+
+      --accent-2: #a855f7;
+      --accent-2-soft: rgba(168, 85, 247, 0.14);
+      --accent-2-text: #5b21b6;
+
+      --shadow-sm: 0 2px 8px rgba(124, 58, 237, 0.06);
+      --shadow-md: 0 8px 24px rgba(34, 22, 56, 0.08);
+    }
+
+    /* Палитра 4: Расписание и контакты — Светло-фиолетовая палитра (тёмная) */
+    :root[data-subject="schedule"][data-theme="dark"] {
+      --bg-page: #120c1d;
+      --bg-surface: #1d142e;
+      --bg-surface-2: #281c3f;
+      --bg-surface-3: #352554;
+      --bg-code: #160f24;
+      --text-main: #f3ecff;
+      --text-muted: #c2b2e3;
+      --text-faint: #8e79b8;
+      --border-subtle: #342452;
+      --border-strong: #4d3578;
+
+      --accent: #a78bfa;
+      --accent-hover: #8b5cf6;
+      --accent-soft: rgba(167, 139, 250, 0.16);
+      --accent-text: #180d2b;
+
+      --accent-2: #c084fc;
+      --accent-2-soft: rgba(192, 132, 252, 0.16);
+      --accent-2-text: #e9d5ff;
+    }
+
+    /* ==========================================================================
+       2. БАЗОВЫЕ СТИЛИ, ЕДИНЫЙ ШРИФТ И КОМПОНЕНТЫ
+       ========================================================================== */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      font-family: inherit;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-family: var(--font-sans);
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: var(--font-sans);
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      transition: background-color var(--transition-med), color var(--transition-med);
+    }
+
+    h1, h2, h3, .brand-title, .q-title, .quiz-q-text {
+      font-family: var(--font-serif);
+    }
+
+    button, input, textarea, select {
+      font-family: var(--font-sans);
+      color: inherit;
+    }
+
+    button {
+      cursor: pointer;
+      border: none;
+      background: transparent;
+    }
+
+    sub, sup {
+      font-family: var(--font-sans);
+      font-size: 75%;
+      line-height: 0;
+      position: relative;
+      vertical-align: baseline;
+    }
+
+    sup {
+      top: -0.45em;
+    }
+
+    sub {
+      bottom: -0.22em;
+    }
+
+    .frac {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      vertical-align: middle;
+      line-height: 1.15;
+      margin: 0 2px;
+      font-size: 0.92em;
+    }
+
+    .frac > span:first-child {
+      border-bottom: 1px solid currentColor;
+      padding: 0 4px 1px;
+    }
+
+    .frac > span:last-child {
+      padding: 1px 4px 0;
+    }
+
+    .app-header {
+      position: relative;
+      z-index: 20;
+      background: var(--bg-surface);
+      border-bottom: 1px solid var(--border-subtle);
+      transition: background-color var(--transition-med), border-color var(--transition-med);
+    }
+
+    .header-inner {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 12px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .header-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-badge {
+      width: 40px;
+      height: 40px;
+      border-radius: var(--radius-md);
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #ffffff;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 13.5px;
+      letter-spacing: -0.02em;
+      flex-shrink: 0;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .brand-title {
+      margin: 0;
+      font-size: 19px;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+      line-height: 1.25;
+    }
+
+    .brand-sub {
+      margin: 2px 0 0;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .icon-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 13px;
+      border-radius: var(--radius-pill);
+      background: var(--bg-surface-2);
+      border: 1px solid var(--border-subtle);
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text-main);
+      transition: all var(--transition-fast);
+    }
+
+    .icon-btn:hover {
+      border-color: var(--border-strong);
+      background: var(--bg-surface-3);
+    }
+
+    .subject-switcher {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    @media (max-width: 980px) {
+      .subject-switcher {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 560px) {
+      .subject-switcher {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .subject-tab {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 2px;
+      padding: 9px 12px;
+      border-radius: var(--radius-md);
+      background: var(--bg-surface-2);
+      border: 1px solid var(--border-subtle);
+      text-align: left;
+      transition: all var(--transition-fast);
+    }
+
+    .subject-tab:hover {
+      border-color: var(--border-strong);
+    }
+
+    .subject-tab.active {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .subject-tab-top {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .subject-tab-name {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .subject-tab.active .subject-tab-name {
+      color: var(--accent);
+    }
+
+    .subject-tab-count {
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: var(--radius-pill);
+      background: var(--bg-surface);
+      color: var(--text-muted);
+      border: 1px solid var(--border-subtle);
+      white-space: nowrap;
+    }
+
+    .subject-tab-desc {
+      font-size: 11.5px;
+      color: var(--text-muted);
+    }
+
+    .mode-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-top: 2px;
+    }
+
+    .mode-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .mode-btn {
+      padding: 7px 15px;
+      border-radius: var(--radius-pill);
+      font-size: 13px;
+      font-weight: 650;
+      background: var(--bg-surface-2);
+      color: var(--text-muted);
+      border: 1px solid transparent;
+      transition: all var(--transition-fast);
+    }
+
+    .mode-btn:hover {
+      color: var(--text-main);
+      background: var(--bg-surface-3);
+    }
+
+    .mode-btn.active {
+      background: var(--accent);
+      color: var(--accent-text);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .progress-summary {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 12.5px;
+      color: var(--text-muted);
+    }
+
+    .progress-track {
+      width: 140px;
+      height: 7px;
+      border-radius: var(--radius-pill);
+      background: var(--bg-surface-3);
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+      border-radius: var(--radius-pill);
+      transition: width var(--transition-med);
+    }
+
+    .app-main {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 16px 20px 56px;
+    }
+
+    /* Компактные стили для вкладки Расписание и контакты */
+    .compact-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 14px 16px;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 14px;
+    }
+
+    .compact-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px 14px;
+      margin-bottom: 10px;
+    }
+
+    .compact-title {
+      margin: 0;
+      font-size: 17px;
+      font-weight: 700;
+      line-height: 1.25;
+    }
+
+    .compact-sub {
+      font-size: 12.5px;
+      color: var(--text-muted);
+    }
+
+    .compact-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .sched-search-box {
+      position: relative;
+      flex: 1 1 230px;
+      min-width: 190px;
+    }
+
+    .sched-search-input {
+      width: 100%;
+      padding: 7px 12px 7px 32px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-surface-2);
+      font-size: 13px;
+      outline: none;
+    }
+
+    .sched-search-input:focus {
+      border-color: var(--accent);
+      background: var(--bg-surface);
+    }
+
+    .seg-group {
+      display: inline-flex;
+      border-radius: var(--radius-pill);
+      background: var(--bg-surface-2);
+      border: 1px solid var(--border-subtle);
+      padding: 2px;
+      gap: 2px;
+    }
+
+    .seg-btn {
+      padding: 5px 11px;
+      border-radius: var(--radius-pill);
+      font-size: 12px;
+      font-weight: 650;
+      color: var(--text-muted);
+      transition: all var(--transition-fast);
+    }
+
+    .seg-btn.active {
+      background: var(--accent);
+      color: var(--accent-text);
+    }
+
+    .days-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin-top: 8px;
+    }
+
+    .day-pill {
+      padding: 5px 10px;
+      border-radius: var(--radius-sm);
+      font-size: 12px;
+      font-weight: 650;
+      background: var(--bg-surface-2);
+      color: var(--text-muted);
+      border: 1px solid transparent;
+      transition: all var(--transition-fast);
+    }
+
+    .day-pill:hover {
+      color: var(--text-main);
+      background: var(--bg-surface-3);
+    }
+
+    .day-pill.active {
+      background: var(--accent);
+      color: var(--accent-text);
+    }
+
+    .dean-banner {
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: var(--radius-md);
+      background: var(--bg-surface-2);
+      border: 1px solid var(--border-subtle);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px 14px;
+      font-size: 12.5px;
+    }
+
+    .dean-item {
+      display: inline-flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .dean-label {
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .mini-copy-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 9px;
+      border-radius: var(--radius-pill);
+      background: var(--bg-surface);
+      border: 1px solid var(--border-strong);
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-main);
+      transition: all var(--transition-fast);
+    }
+
+    .mini-copy-btn:hover {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .mini-copy-btn.copied {
+      background: var(--ok-bg);
+      border-color: var(--ok-border);
+      color: var(--ok-text);
+    }
+
+    .days-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .day-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 12px 14px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .day-card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 6px;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .day-card-name {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    .pair-row {
+      display: grid;
+      grid-template-columns: 46px minmax(0, 1fr);
+      gap: 8px;
+      align-items: start;
+      padding: 5px 0;
+      border-bottom: 1px dashed var(--border-subtle);
+    }
+
+    .pair-row:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .pair-num-badge {
+      display: inline-grid;
+      place-items: center;
+      width: 42px;
+      height: 24px;
+      border-radius: var(--radius-sm);
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 11.5px;
+      font-weight: 800;
+    }
+
+    .lesson-pill-card {
+      padding: 6px 9px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-surface-2);
+      border: 1px solid var(--border-subtle);
+      margin-bottom: 5px;
+    }
+
+    .lesson-pill-card:last-child {
+      margin-bottom: 0;
+    }
+
+    .lesson-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-main);
+      line-height: 1.3;
+    }
+
+    .lesson-meta {
+      font-size: 11.5px;
+      color: var(--text-muted);
+      margin-top: 2px;
+      line-height: 1.3;
+    }
+
+    .dot-badge {
+      display: inline-block;
+      padding: 1px 6px;
+      border-radius: var(--radius-pill);
+      background: var(--accent-2-soft);
+      color: var(--accent-2-text);
+      font-size: 10.5px;
+      font-weight: 700;
+      margin-left: 4px;
+    }
+
+    .dot-badge.badge-exam {
+      background: var(--err-bg);
+      color: var(--err-text);
+    }
+
+    .dot-badge.badge-consult {
+      background: var(--ok-bg);
+      color: var(--ok-text);
+    }
+
+    .dot-badge.badge-zachet {
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .session-block {
+      margin-top: 18px;
+      margin-bottom: 18px;
+    }
+
+    .session-time-badge {
+      display: inline-grid;
+      place-items: center;
+      min-width: 46px;
+      padding: 4px 6px;
+      border-radius: var(--radius-sm);
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 11.5px;
+      font-weight: 800;
+      text-align: center;
+      line-height: 1.2;
+    }
+
+    .contacts-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 10px;
+    }
+
+    .contact-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 11px 13px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      transition: border-color var(--transition-fast);
+    }
+
+    .contact-card:hover {
+      border-color: var(--border-strong);
+    }
+
+    .contact-role {
+      font-size: 11px;
+      font-weight: 750;
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      line-height: 1.25;
+    }
+
+    .copy-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      width: 100%;
+      text-align: left;
+      padding: 6px 9px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-surface-2);
+      border: 1px solid var(--border-subtle);
+      font-size: 12.5px;
+      line-height: 1.3;
+      transition: all var(--transition-fast);
+    }
+
+    .copy-btn:hover {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .copy-btn.name-btn {
+      background: transparent;
+      border: 1px dashed transparent;
+      padding: 2px 4px;
+      font-size: 14.5px;
+      font-weight: 700;
+      font-family: var(--font-serif);
+    }
+
+    .copy-btn.name-btn:hover {
+      border-color: var(--border-strong);
+      background: var(--bg-surface-2);
+    }
+
+    .copy-tag {
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 1px 6px;
+      border-radius: var(--radius-pill);
+      background: var(--bg-surface);
+      color: var(--text-muted);
+      border: 1px solid var(--border-subtle);
+      flex-shrink: 0;
+    }
+
+    .copy-btn.copied {
+      border-color: var(--ok-border);
+      background: var(--ok-bg);
+      color: var(--ok-text);
+    }
+
+    .copy-btn.copied .copy-tag {
+      color: var(--ok-text);
+      border-color: var(--ok-border);
+    }
+
+    .toolbar {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 16px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .toolbar-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .search-box {
+      position: relative;
+      flex: 1 1 260px;
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 10px 14px 10px 38px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-surface-2);
+      font-size: 14px;
+      outline: none;
+    }
+
+    .search-input:focus {
+      border-color: var(--accent);
+      background: var(--bg-surface);
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 11px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-faint);
+      font-size: 13px;
+      pointer-events: none;
+    }
+
+    .filter-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .chip-btn {
+      padding: 7px 12px;
+      border-radius: var(--radius-pill);
+      font-size: 12.5px;
+      font-weight: 600;
+      background: var(--bg-surface-2);
+      color: var(--text-muted);
+      border: 1px solid var(--border-subtle);
+      transition: all var(--transition-fast);
+    }
+
+    .chip-btn:hover {
+      border-color: var(--border-strong);
+      color: var(--text-main);
+    }
+
+    .chip-btn.active {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border-color: var(--accent);
+    }
+
+    .sections-scroll {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      scrollbar-width: thin;
+    }
+
+    .sections-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .sec-btn {
+      flex-shrink: 0;
+      padding: 7px 12px;
+      border-radius: var(--radius-md);
+      font-size: 12.5px;
+      font-weight: 600;
+      background: var(--bg-surface-2);
+      color: var(--text-muted);
+      border: 1px solid transparent;
+      transition: all var(--transition-fast);
+    }
+
+    .sec-btn:hover {
+      color: var(--text-main);
+      background: var(--bg-surface-3);
+    }
+
+    .sec-btn.active {
+      background: var(--accent);
+      color: var(--accent-text);
+    }
+
+    .cards-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .q-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 18px 20px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .q-card.learned {
+      border-left: 4px solid var(--accent);
+    }
+
+    .q-card-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .q-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .q-num {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 10px;
+      border-radius: var(--radius-pill);
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 12px;
+      font-weight: 750;
+    }
+
+    .q-sec-tag {
+      font-size: 12px;
+      color: var(--text-muted);
+      background: var(--bg-surface-2);
+      padding: 3px 9px;
+      border-radius: var(--radius-pill);
+    }
+
+    .q-edited-tag {
+      font-size: 11.5px;
+      font-weight: 650;
+      color: var(--accent-2-text);
+      background: var(--accent-2-soft);
+      padding: 3px 9px;
+      border-radius: var(--radius-pill);
+    }
+
+    .q-title {
+      margin: 0;
+      font-size: 16.5px;
+      font-weight: 700;
+      line-height: 1.42;
+      color: var(--text-main);
+    }
+
+    .q-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .action-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 7px 11px;
+      border-radius: var(--radius-md);
+      font-size: 12.5px;
+      font-weight: 600;
+      background: var(--bg-surface-2);
+      color: var(--text-main);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .action-pill.learned-active {
+      background: var(--ok-bg);
+      color: var(--ok-text);
+      border-color: var(--ok-border);
+    }
+
+    .q-body {
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border-subtle);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .q-theory {
+      font-size: 14.5px;
+      line-height: 1.65;
+      color: var(--text-main);
+    }
+
+    .q-theory p {
+      margin: 0 0 8px;
+    }
+
+    .q-theory ul {
+      margin: 6px 0 10px;
+      padding-left: 20px;
+    }
+
+    .formula-box {
+      padding: 10px 14px;
+      border-radius: var(--radius-md);
+      background: var(--bg-code);
+      border: 1px solid var(--border-subtle);
+      border-left: 3px solid var(--accent-2);
+      font-size: 14px;
+      overflow-x: auto;
+      margin: 8px 0;
+    }
+
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-subtle);
+      margin: 8px 0;
+    }
+
+    .cmp-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.2px;
+      line-height: 1.45;
+      background: var(--bg-surface);
+    }
+
+    .cmp-table th,
+    .cmp-table td {
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border-subtle);
+      border-right: 1px solid var(--border-subtle);
+      text-align: left;
+      vertical-align: top;
+    }
+
+    .cmp-table th:last-child,
+    .cmp-table td:last-child {
+      border-right: none;
+    }
+
+    .cmp-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    .cmp-table th {
+      background: var(--bg-surface-2);
+      color: var(--text-main);
+      font-weight: 700;
+    }
+
+    .dup-badges {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .dup-label {
+      font-size: 12px;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .dup-link-btn {
+      padding: 3px 9px;
+      border-radius: var(--radius-pill);
+      background: var(--accent-2-soft);
+      color: var(--accent-2-text);
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .note-box {
+      background: var(--accent-2-soft);
+      border: 1px solid var(--border-subtle);
+      border-left: 3px solid var(--accent-2);
+      border-radius: var(--radius-md);
+      padding: 10px 14px;
+      font-size: 13.5px;
+    }
+
+    .note-box-title {
+      font-size: 11.5px;
+      font-weight: 750;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--accent-2-text);
+      margin-bottom: 4px;
+    }
+
+    .editor-panel {
+      background: var(--bg-surface-2);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-md);
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .editor-label {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--text-muted);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .editor-textarea {
+      width: 100%;
+      min-height: 110px;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--bg-surface);
+      font-size: 13.5px;
+      line-height: 1.5;
+      resize: vertical;
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .btn-primary {
+      padding: 9px 16px;
+      border-radius: var(--radius-md);
+      background: var(--accent);
+      color: var(--accent-text);
+      font-size: 13.5px;
+      font-weight: 700;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+    }
+
+    .btn-primary:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .btn-secondary {
+      padding: 9px 14px;
+      border-radius: var(--radius-md);
+      background: var(--bg-surface);
+      color: var(--text-main);
+      border: 1px solid var(--border-strong);
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .btn-secondary:hover {
+      background: var(--bg-surface-3);
+    }
+
+    .panel-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 18px 20px;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 16px;
+    }
+
+    .test-header-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .section-stats-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border-subtle);
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .timer-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 13px;
+      border-radius: var(--radius-pill);
+      background: var(--accent-2-soft);
+      color: var(--accent-2-text);
+      font-size: 13.5px;
+      font-weight: 750;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .timer-badge.warning {
+      background: var(--err-bg);
+      color: var(--err-text);
+    }
+
+    .quiz-item {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 18px 20px;
+      margin-bottom: 12px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .quiz-q-text {
+      margin: 0 0 12px;
+      font-size: 15.5px;
+      font-weight: 700;
+      line-height: 1.45;
+    }
+
+    .quiz-options {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .quiz-opt {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      width: 100%;
+      text-align: left;
+      padding: 11px 14px;
+      border-radius: var(--radius-md);
+      background: var(--bg-surface-2);
+      border: 1px solid var(--border-subtle);
+      font-size: 14px;
+      line-height: 1.45;
+    }
+
+    .quiz-opt.selected {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      font-weight: 650;
+    }
+
+    .quiz-opt.correct {
+      border-color: var(--ok-border);
+      background: var(--ok-bg);
+      color: var(--ok-text);
+      font-weight: 650;
+    }
+
+    .quiz-opt.wrong {
+      border-color: var(--err-border);
+      background: var(--err-bg);
+      color: var(--err-text);
+    }
+
+    .quiz-explain {
+      margin-top: 10px;
+      padding: 10px 14px;
+      border-radius: var(--radius-md);
+      background: var(--bg-surface-2);
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .result-banner {
+      padding: 16px 20px;
+      border-radius: var(--radius-lg);
+      background: var(--accent-soft);
+      border: 1px solid var(--accent);
+      margin-bottom: 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .ticket-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-bottom: 12px;
+      margin-bottom: 14px;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 32px 20px;
+      background: var(--bg-surface);
+      border: 1px dashed var(--border-strong);
+      border-radius: var(--radius-lg);
+      color: var(--text-muted);
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      z-index: 100;
+      max-width: 360px;
+      padding: 11px 16px;
+      border-radius: var(--radius-md);
+      background: var(--text-main);
+      color: var(--bg-surface);
+      font-size: 13px;
+      font-weight: 600;
+      box-shadow: var(--shadow-lg);
+      opacity: 0;
+      transform: translateY(10px);
+      pointer-events: none;
+      transition: opacity var(--transition-fast), transform var(--transition-fast);
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 90;
+      background: rgba(0, 0, 0, 0.52);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 440px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-xl);
+      padding: 20px;
+      box-shadow: var(--shadow-lg);
+    }
+
+    .modal-title {
+      margin: 0 0 8px;
+      font-size: 17px;
+      font-weight: 750;
+    }
+
+    .modal-text {
+      margin: 0 0 18px;
+      font-size: 13.8px;
+      color: var(--text-muted);
+      line-height: 1.55;
+    }
+  </style>
+</head>
+<body>
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="header-top">
+        <div class="brand">
+          <div class="brand-badge" id="brandBadge">РАС</div>
+          <div>
+            <h1 class="brand-title">Подготовка к экзаменам и зачётам</h1>
+            <p class="brand-sub" id="subjectSubtitle">Юридический факультет · 40.03.01 Юриспруденция · Гражданское право · 1 курс, группа 3</p>
+          </div>
+        </div>
+        <div class="header-actions">
+          <button type="button" class="icon-btn" id="themeToggleBtn" aria-label="Переключить тему">
+            <span id="themeIcon">🌙</span>
+            <span id="themeLabel">Тёмная тема</span>
+          </button>
+          <button type="button" class="icon-btn" id="resetSubjectBtn" aria-label="Сбросить прогресс предмета">
+            <span>↺</span>
+            <span>Сброс предмета</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Переключатель предметов + вкладка расписания и контактов -->
+      <nav class="subject-switcher" aria-label="Выбор дисциплины и расписания">
+        <button type="button" class="subject-tab" data-subject="tgp">
+          <span class="subject-tab-top">
+            <span class="subject-tab-name">ТГП · 100</span>
+            <span class="subject-tab-count" id="tabCountTgp">0 / 100</span>
+          </span>
+          <span class="subject-tab-desc">Теория государства и права · I–X разделы</span>
+        </button>
+        <button type="button" class="subject-tab" data-subject="econ">
+          <span class="subject-tab-top">
+            <span class="subject-tab-name">Экономика · 85</span>
+            <span class="subject-tab-count" id="tabCountEcon">0 / 85</span>
+          </span>
+          <span class="subject-tab-desc">Экономическая теория · I–V разделы</span>
+        </button>
+        <button type="button" class="subject-tab" data-subject="igpzs">
+          <span class="subject-tab-top">
+            <span class="subject-tab-name">ИГПЗС · 36</span>
+            <span class="subject-tab-count" id="tabCountIgpzs">0 / 36</span>
+          </span>
+          <span class="subject-tab-desc">История государства и права зарубежных стран</span>
+        </button>
+        <button type="button" class="subject-tab active" data-subject="schedule">
+          <span class="subject-tab-top">
+            <span class="subject-tab-name">Расписание · Контакты</span>
+            <span class="subject-tab-count" id="tabCountSchedule">1 курс · гр. 3</span>
+          </span>
+          <span class="subject-tab-desc">Пары, преподаватели, почты и телефоны</span>
+        </button>
+      </nav>
+
+      <!-- Навигация по режимам и прогресс -->
+      <div class="mode-bar" id="modeBar">
+        <div class="mode-pills" role="tablist" aria-label="Режимы работы">
+          <button type="button" class="mode-btn active" data-mode="theory" role="tab">Билеты и теория</button>
+          <button type="button" class="mode-btn" data-mode="tests" role="tab">Тесты</button>
+          <button type="button" class="mode-btn" data-mode="exam" role="tab">Режим экзамена</button>
+        </div>
+        <div class="progress-summary">
+          <span id="progressText">Изучено: 0 из 100 (0%)</span>
+          <div class="progress-track" aria-hidden="true">
+            <div class="progress-fill" id="progressFill"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="app-main" id="appMain"></main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <div class="modal-backdrop" id="confirmModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-card">
+      <h2 class="modal-title" id="modalTitle">Сбросить данные предмета?</h2>
+      <p class="modal-text" id="modalText">
+        Будут удалены отметки об изучении, отредактированные ответы, личные заметки и результаты тестов только для текущего предмета.
+      </p>
+      <div class="btn-row" style="justify-content: flex-end;">
+        <button type="button" class="btn-secondary" id="modalCancelBtn">Отмена</button>
+        <button type="button" class="btn-primary" id="modalConfirmBtn">Сбросить</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /* ========================================================================
+       1. МЕТАДАННЫЕ ПРЕДМЕТОВ, РАСПИСАНИЯ И КОНТАКТОВ
+       ======================================================================== */
+    const SUBJECTS_META = {
+      tgp: {
+        id: 'tgp',
+        badge: 'ТГП',
+        shortName: 'ТГП · 100',
+        fullName: 'Теория государства и права',
+        subtitle: 'Теория государства и права · 100 вопросов · 10 разделов · 100 тестов',
+        totalQuestions: 100,
+        sections: [
+          'I. Предмет, метод и функции ТГП',
+          'II. Происхождение государства и права',
+          'III. Сущность, типы и формы государства',
+          'IV. Механизм государства и правовое государство',
+          'V. Сущность, типы и источники (формы) права',
+          'VI. Правотворчество и система права',
+          'VII. Правовые отношения',
+          'VIII. Реализация и толкование права',
+          'IX. Правомерное поведение и правонарушение',
+          'X. Законность, правопорядок и юридическая ответственность'
+        ]
+      },
+      econ: {
+        id: 'econ',
+        badge: 'ЭКО',
+        shortName: 'Экономика · 85',
+        fullName: 'Экономическая теория',
+        subtitle: 'Экономика · 85 вопросов · 5 разделов · 85 тестов',
+        totalQuestions: 85,
+        sections: [
+          'I. Введение в экономическую теорию',
+          'II. Микроэкономика: спрос, предложение и поведение фирм',
+          'III. Рыночные структуры и факторные рынки',
+          'IV. Макроэкономика: ВВП, инфляция, безработица и циклы',
+          'V. Денежно-кредитная, бюджетно-налоговая политика и открытая экономика'
+        ]
+      },
+      igpzs: {
+        id: 'igpzs',
+        badge: 'ИГП',
+        shortName: 'ИГПЗС · 36',
+        fullName: 'История государства и права зарубежных стран',
+        subtitle: 'История государства и права зарубежных стран · 36 вопросов · 3 раздела · 36 тестов',
+        totalQuestions: 36,
+        sections: [
+          'I. Государство и право Древнего Востока (Египет, Месопотамия, Индия, Китай)',
+          'II. Государство и право Древней Греции (Афины и Спарта)',
+          'III. Государство и право Древнего Рима'
+        ]
+      },
+      schedule: {
+        id: 'schedule',
+        badge: 'РАС',
+        shortName: 'Расписание · Контакты',
+        fullName: 'Расписание занятий и контакты преподавателей',
+        subtitle: 'Юридический факультет · 40.03.01 Юриспруденция · Гражданское право · 1 курс, группа 3',
+        totalQuestions: 0,
+        sections: []
+      }
+    };
+
+    const SCHEDULE_INFO = {
+      faculty: 'Юридический факультет',
+      direction: '40.03.01 Юриспруденция · Гражданское право',
+      formAndGroup: 'Очная форма · 1 курс, группа 3',
+      semester: '01.09.2026–31.12.2026 (2026/2027 учебный год)',
+      approver: 'Утверждает: Проректор по образовательной деятельности С.В. Прокопенков',
+      deanName: 'Карасева Я.В.',
+      deanRole: 'Декан юридического факультета',
+      deanPhone: '470-56-74',
+      statementRecipient: 'Рыбкина Марина Владимировна',
+      statementText: 'Заявления писать на имя декана: Рыбкина Марина Владимировна'
+    };
+
+    // Расписание занятий по дням недели и парам (1–4): чётная и нечётная недели
+    const SCHEDULE_ROWS = [
+      {
+        day: 'Понедельник',
+        pairs: [
+          {
+            pair: 1,
+            even: [{ subject: 'Экономика', type: 'лк.', teacher: 'доц., к.э.н. Трушкина И.Р.', place: 'ДОТ' }],
+            odd: [{ subject: 'История России', type: 'лк.', teacher: 'доц., к.и.н. Стрельников С.В.', place: 'ДОТ' }]
+          },
+          {
+            pair: 2,
+            even: [{ subject: 'Логика', type: 'лк.', teacher: 'ст. преп. Романенко А.С.', place: 'ДОТ' }],
+            odd: [{ subject: 'История России', type: 'лк.', teacher: 'доц., к.и.н. Стрельников С.В.', place: 'ДОТ' }]
+          },
+          {
+            pair: 3,
+            even: [{ subject: 'История России', type: 'лк.', teacher: 'доц., к.и.н. Стрельников С.В.', place: 'ДОТ' }],
+            odd: [{ subject: 'История государства и права зарубежных стран', type: 'лк.', teacher: 'доц., к.и.н. Стрельников С.В.', place: 'ДОТ' }]
+          },
+          {
+            pair: 4,
+            even: [{ subject: 'История России', type: 'лк.', teacher: 'доц., к.и.н. Стрельников С.В.', place: 'ДОТ' }],
+            odd: [{ subject: 'История государства и права России', type: 'лк.', teacher: 'доц., к.ю.н. Петров К.В.', place: 'ДОТ' }]
+          }
+        ]
+      },
+      {
+        day: 'Вторник',
+        pairs: [
+          {
+            pair: 1,
+            even: [{ subject: 'История России', type: 'лк.', teacher: 'доц., к.и.н. Стрельников С.В.', place: 'ауд. 123 а (по 08.12)' }],
+            odd: [
+              { subject: 'Физическая культура и спорт (элективная дисциплина)', type: 'пр.', teacher: 'ст. преп. Короткова Е.В., асс. Шамахова М.М.', place: 'с/з (с 17.11)' }
+            ]
+          },
+          {
+            pair: 2,
+            even: [{ subject: 'История России', type: 'пр.', teacher: 'доц., к.и.н. Стрельников С.В.', place: 'ауд. 123 а' }],
+            odd: [
+              { subject: 'Экономика', type: 'пр.', teacher: 'доц., к.э.н. Трушкина И.Р.', place: 'ауд. 406 (по 15.12)' },
+              { subject: 'История государства и права России', type: 'пр.', teacher: 'доц., к.ю.н. Петров К.В.', place: 'ауд. 406 (29.12)' }
+            ]
+          },
+          {
+            pair: 3,
+            even: [{ subject: 'Философия', type: 'лк.', teacher: 'доц., к.ф.н. Байрон А.А.', place: 'ауд. 123 а (по 08.12)' }],
+            odd: [{ subject: 'Логика', type: 'пр.', teacher: 'ст. преп. Романенко А.С.', place: 'ауд. 406' }]
+          },
+          {
+            pair: 4,
+            even: [{ subject: 'История государства и права зарубежных стран', type: 'пр.', teacher: 'доц., к.и.н. Стрельников С.В.', place: 'ауд. 123 а (по 08.12)' }],
+            odd: [{ subject: 'Философия', type: 'пр.', teacher: 'доц., к.ф.н. Байрон А.А.', place: 'ауд. 123 а (03.11)' }]
+          }
+        ]
+      },
+      {
+        day: 'Среда',
+        pairs: [
+          {
+            pair: 1,
+            even: [{ subject: 'Латинский язык', type: 'лб.', teacher: 'доц., к.и.н. Бойкова Т.Ю.', place: 'ауд. 123 а' }],
+            odd: [{ subject: 'Иностранный язык (2 п/г)', type: 'лб.', teacher: 'ст. преп. Кузьмина Т.Н.', place: 'ауд. 317' }]
+          },
+          {
+            pair: 2,
+            even: [{ subject: 'Физическая культура и спорт (элективная дисциплина)', type: 'пр.', teacher: 'ст. преп. Короткова Е.В., асс. Шамахова М.М.', place: 'с/з' }],
+            odd: [{ subject: 'Физическая культура и спорт (элективная дисциплина)', type: 'пр.', teacher: 'ст. преп. Короткова Е.В., асс. Шамахова М.М.', place: 'с/з' }]
+          },
+          {
+            pair: 3,
+            even: [{ subject: 'Иностранный язык (1 п/г)', type: 'лб.', teacher: 'ст. преп. Кузьмина Т.Н.', place: 'ауд. 317 (по 09.12)' }],
+            odd: [{ subject: 'Латинский язык', type: 'лб.', teacher: 'доц., к.и.н. Бойкова Т.Ю.', place: 'ауд. 215' }]
+          },
+          {
+            pair: 4,
+            even: [],
+            odd: [{ subject: 'Теория государства и права', type: 'лк.', teacher: 'доц., к.ю.н. Архипов С.В.', place: 'ауд. 123 а' }]
+          }
+        ]
+      },
+      {
+        day: 'Четверг',
+        pairs: [
+          {
+            pair: 1,
+            even: [
+              { subject: 'Основы российской государственности', type: 'лк.', teacher: 'проф., д.и.н. Кузнецов В.Д.', place: 'ауд. 123 а (10.12)' }
+            ],
+            odd: []
+          },
+          {
+            pair: 2,
+            even: [{ subject: 'Основы российской государственности', type: 'пр.', teacher: 'проф., д.и.н. Кузнецов В.Д.', place: 'ауд. 132 а' }],
+            odd: [{ subject: 'Философия', type: 'пр.', teacher: 'доц., к.ф.н. Байрон А.А.', place: 'ауд. 123 а' }]
+          },
+          {
+            pair: 3,
+            even: [{ subject: 'Теория государства и права', type: 'пр.', teacher: 'доц., к.ю.н. Архипов С.В.', place: 'ауд. 132 а' }],
+            odd: [{ subject: 'Основы российской государственности', type: 'пр.', teacher: 'проф., д.и.н. Кузнецов В.Д.', place: 'ауд. 123 а' }]
+          },
+          {
+            pair: 4,
+            even: [{ subject: 'Теория государства и права', type: 'лк.', teacher: 'доц., к.ю.н. Архипов С.В.', place: 'ауд. 406' }],
+            odd: [{ subject: 'Основы российской государственности', type: 'лк.', teacher: 'проф., д.и.н. Кузнецов В.Д.', place: 'ауд. 123 а' }]
+          }
+        ]
+      },
+      {
+        day: 'Пятница',
+        pairs: [
+          {
+            pair: 2,
+            even: [{ subject: 'Теория государства и права', type: 'пр.', teacher: 'доц., к.ю.н. Архипов С.В.', place: 'ауд. 123 а' }],
+            odd: [{ subject: 'Психология профессиональной деятельности', type: 'пр.', teacher: 'ст. преп. Моторина О.Н.', place: 'ауд. 123 а' }]
+          },
+          {
+            pair: 3,
+            even: [{ subject: 'Физическая культура и спорт (элективная дисциплина)', type: 'пр.', teacher: 'ст. преп. Соловьев О.Н., доц., к.п.н. Титовец С.В.', place: 'с/з' }],
+            odd: [{ subject: 'Физическая культура и спорт (элективная дисциплина)', type: 'пр.', teacher: 'ст. преп. Соловьев О.Н., доц., к.п.н. Титовец С.В.', place: 'с/з' }]
+          },
+          {
+            pair: 4,
+            even: [{ subject: 'Психология профессиональной деятельности', type: 'лк.', teacher: 'ст. преп. Моторина О.Н.', place: 'ауд. 123 а (по 10.12)' }],
+            odd: [{ subject: 'Теория государства и права', type: 'пр.', teacher: 'доц., к.ю.н. Архипов С.В.', place: 'ауд. 123 а' }]
+          }
+        ]
+      },
+      {
+        day: 'Суббота',
+        pairs: [
+          {
+            pair: 1,
+            even: [],
+            odd: [
+              { subject: 'История России', type: 'пр.', teacher: 'доц., к.и.н. Стрельников С.В.', place: 'ауд. 123 а (по 05.12)' },
+              { subject: 'Основы российской государственности', type: 'пр.', teacher: 'проф., д.и.н. Кузнецов В.Д.', place: 'ауд. 123 а (19.12)' }
+            ]
+          },
+          {
+            pair: 2,
+            even: [],
+            odd: [{ subject: 'История государства и права России', type: 'пр.', teacher: 'доц., к.ю.н. Петров К.В.', place: 'ауд. 123 а' }]
+          },
+          {
+            pair: 3,
+            even: [{ subject: 'История государства и права России', type: 'лк.', teacher: 'доц., к.ю.н. Петров К.В.', place: 'ауд. 123 а' }],
+            odd: []
+          },
+          {
+            pair: 4,
+            even: [{ subject: 'История государства и права России', type: 'пр.', teacher: 'доц., к.ю.н. Петров К.В.', place: 'ауд. 123 а' }],
+            odd: []
+          }
+        ]
+      }
+    ];
+
+    // Сессионные расписания (4 блока по предоставленным таблицам)
+    const SESSION_SCHEDULES = [
+      {
+        id: 'zachet-session',
+        title: 'Расписание зачётной сессии',
+        subtitle: '24.12.2026 – 30.12.2026 · Зачёты по парам (3 гр. и 4 гр.)',
+        items: [
+          {
+            day: 'Четверг (24.12.26)',
+            entries: [
+              { slot: '5 пара', group: '3 гр.', subject: 'Основы российской государственности', type: 'ЗАЧЕТ', teacher: 'проф., д.и.н. Кузнецов В.Д.', place: 'ауд. 406' }
+            ]
+          },
+          {
+            day: 'Пятница (25.12.26)',
+            entries: [
+              { slot: '4 пара', group: '3 гр.', subject: 'Психология профессиональной деятельности', type: 'ЗАЧЕТ', teacher: 'ст. преп. Моторина О.Н.', place: 'ауд. 123 а' },
+              { slot: '5 пара', group: '4 гр.', subject: 'Психология профессиональной деятельности', type: 'ЗАЧЕТ', teacher: 'ст. преп. Моторина О.Н.', place: 'ауд. 123 а' }
+            ]
+          },
+          {
+            day: 'Суббота (26.12.26)',
+            entries: [
+              { slot: '5 пара', group: '4 гр.', subject: 'Основы российской государственности', type: 'ЗАЧЕТ', teacher: 'проф., д.и.н. Кузнецов В.Д.', place: 'ауд. 204' }
+            ]
+          },
+          {
+            day: 'Понедельник (28.12.26)',
+            entries: [
+              { slot: '5 пара', group: '4 гр.', subject: 'История государства и права зарубежных стран', type: 'ЗАЧЕТ', teacher: 'доц., к.и.н. Стрельников С.В.', place: 'ДОТ' },
+              { slot: '5 пара', group: '3 гр.', subject: 'История государства и права России', type: 'ЗАЧЕТ', teacher: 'доц., к.ю.н. Петров К.В.', place: 'ДОТ' },
+              { slot: '6 пара', group: '4 гр.', subject: 'История государства и права России', type: 'ЗАЧЕТ', teacher: 'доц., к.ю.н. Петров К.В.', place: 'ДОТ' },
+              { slot: '6 пара', group: '3 гр.', subject: 'История государства и права зарубежных стран', type: 'ЗАЧЕТ', teacher: 'доц., к.и.н. Стрельников С.В.', place: 'ДОТ' }
+            ]
+          },
+          {
+            day: 'Вторник (29.12.26)',
+            entries: [
+              { slot: '4 пара', group: '3 гр.', subject: 'Физическая культура и спорт (элективная дисциплина)', type: 'ЗАЧЕТ', teacher: 'ст. преп. Короткова Е.В.', place: 'с/з' },
+              { slot: '5 пара', group: '4 гр.', subject: 'Физическая культура и спорт (элективная дисциплина)', type: 'ЗАЧЕТ', teacher: 'ст. преп. Истомин Р.А.', place: 'с/з' }
+            ]
+          },
+          {
+            day: 'Среда (30.12.26)',
+            entries: [
+              { slot: '5 пара', group: '3 гр.', subject: 'Теория государства и права', type: 'ЗАЧЕТ', teacher: 'доц., к.ю.н. Архипов С.В.', place: 'ауд. 123 а' },
+              { slot: '5 пара', group: '4 гр.', subject: 'Латинский язык', type: 'ЗАЧЕТ', teacher: 'доц., к.и.н. Бойкова Т.Ю.', place: 'ауд. 215' },
+              { slot: '6 пара', group: '3 гр.', subject: 'Латинский язык', type: 'ЗАЧЕТ', teacher: 'доц., к.и.н. Бойкова Т.Ю.', place: 'ауд. 123 а' },
+              { slot: '6 пара', group: '4 гр.', subject: 'Теория государства и права', type: 'ЗАЧЕТ', teacher: 'доц., к.ю.н. Архипов С.В.', place: 'ауд. 215' }
+            ]
+          }
+        ]
+      },
+      {
+        id: 'zachet-retakes',
+        title: 'Расписание пересдач и комиссий зачётной сессии',
+        subtitle: '28.01.2027 – 24.02.2027 · Пересдачи и комиссии по зачётам',
+        items: [
+          {
+            day: 'Четверг (28.01.27)',
+            entries: [
+              { slot: '14.20', subject: 'Основы российской государственности', type: 'ПЕРЕСДАЧА', teacher: 'проф., д.и.н. Кузнецов В.Д.', place: 'ауд. 215' },
+              { slot: '15.50', subject: 'История государства и права России', type: 'ПЕРЕСДАЧА', teacher: 'доц., к.ю.н. Петров К.В.', place: 'ауд. 317' }
+            ]
+          },
+          {
+            day: 'Пятница (29.01.27)',
+            entries: [
+              { slot: '15.50', subject: 'История государства и права зарубежных стран', type: 'ПЕРЕСДАЧА', teacher: 'доц., к.и.н. Стрельников С.В.', place: 'ауд. 317' }
+            ]
+          },
+          {
+            day: 'Вторник (02.02.27)',
+            entries: [
+              { slot: '09.00', subject: 'Теория государства и права', type: 'ПЕРЕСДАЧА', teacher: 'доц., к.ю.н. Архипов С.В.', place: 'ауд. 237' },
+              { slot: '10.30', subject: 'Психология профессиональной деятельности', type: 'ПЕРЕСДАЧА', teacher: 'ст. преп. Моторина О.Н.', place: 'ауд. 237' }
+            ]
+          },
+          {
+            day: 'Среда (03.02.27)',
+            entries: [
+              { slot: '14.20', subject: 'Латинский язык', type: 'ПЕРЕСДАЧА', teacher: 'доц., к.и.н. Бойкова Т.Ю.', place: 'ауд. 317' }
+            ]
+          },
+          {
+            day: 'Четверг (04.02.27)',
+            entries: [
+              { slot: '10.30', subject: 'Физическая культура и спорт (элективная дисциплина)', type: 'ПЕРЕСДАЧА', teacher: 'к.п.н. Жевлаков Е.Г.Ю., ст. преп. Брусова И.Н., ст. преп. Короткова Е.В., ст. преп. Истомин Р.А.', place: 'с/з' }
+            ]
+          },
+          {
+            day: 'Понедельник (08.02.27)',
+            entries: [
+              { slot: '17.20', subject: 'Основы российской государственности', type: 'КОМИССИЯ', teacher: '', place: 'ауд. 237' }
+            ]
+          },
+          {
+            day: 'Четверг (11.02.27)',
+            entries: [
+              { slot: '17.20', subject: 'Психология профессиональной деятельности', type: 'КОМИССИЯ', teacher: '', place: 'ауд. 237' }
+            ]
+          },
+          {
+            day: 'Понедельник (15.02.27)',
+            entries: [
+              { slot: '17.20', subject: 'Латинский язык', type: 'КОМИССИЯ', teacher: '', place: 'ауд. 237' }
+            ]
+          },
+          {
+            day: 'Вторник (16.02.27)',
+            entries: [
+              { slot: '17.20', subject: 'Теория государства и права', type: 'КОМИССИЯ', teacher: '', place: 'ауд. 237' }
+            ]
+          },
+          {
+            day: 'Четверг (18.02.27)',
+            entries: [
+              { slot: '17.20', subject: 'История государства и права зарубежных стран', type: 'КОМИССИЯ', teacher: '', place: 'ауд. 237' }
+            ]
+          },
+          {
+            day: 'Пятница (19.02.27)',
+            entries: [
+              { slot: '17.20', subject: 'История государства и права России', type: 'КОМИССИЯ', teacher: '', place: 'ауд. 237' }
+            ]
+          },
+          {
+            day: 'Среда (24.02.27)',
+            entries: [
+              { slot: '15.50', subject: 'Физическая культура и спорт (элективная дисциплина)', type: 'КОМИССИЯ', teacher: '', place: 'ауд. 237' }
+            ]
+          }
+        ]
+      },
+      {
+        id: 'exam-session',
+        title: 'Расписание экзаменационной сессии',
+        subtitle: '22.12.2026 – 23.01.2027 · Консультации и экзамены',
+        items: [
+          {
+            day: 'Вторник (22.12.26)',
+            entries: [
+              { slot: '15.50', subject: 'Философия', type: 'КОНСУЛЬТАЦИЯ', teacher: 'доц., к.ф.н. Байрон А.А.', place: 'ауд. 132 б' }
+            ]
+          },
+          {
+            day: 'Понедельник (11.01.27)',
+            entries: [
+              { slot: '10.30', subject: 'Философия', type: 'ЭКЗАМЕН', teacher: 'доц., к.ф.н. Байрон А.А.', place: 'ауд. 215' }
+            ]
+          },
+          {
+            day: 'Четверг (14.01.27)',
+            entries: [
+              { slot: '10.30', subject: 'Экономика', type: 'КОНСУЛЬТАЦИЯ', teacher: 'доц., к.э.н. Трушкина И.Р.', place: 'ДОТ' }
+            ]
+          },
+          {
+            day: 'Пятница (15.01.27)',
+            entries: [
+              { slot: '12.50', subject: 'Экономика', type: 'ЭКЗАМЕН', teacher: 'доц., к.э.н. Трушкина И.Р.', place: 'ауд. 215' }
+            ]
+          },
+          {
+            day: 'Понедельник (18.01.27)',
+            entries: [
+              { slot: '12.50', subject: 'Логика', type: 'КОНСУЛЬТАЦИЯ', teacher: 'ст. преп. Романенко А.С.', place: 'ДОТ' }
+            ]
+          },
+          {
+            day: 'Вторник (19.01.27)',
+            entries: [
+              { slot: '10.30', subject: 'Логика', type: 'ЭКЗАМЕН', teacher: 'ст. преп. Романенко А.С.', place: 'ауд. 215' }
+            ]
+          },
+          {
+            day: 'Пятница (22.01.27)',
+            entries: [
+              { slot: '10.30', subject: 'История России', type: 'КОНСУЛЬТАЦИЯ', teacher: 'доц., к.и.н. Стрельников С.В.', place: 'ДОТ' }
+            ]
+          },
+          {
+            day: 'Суббота (23.01.27)',
+            entries: [
+              { slot: '12.50', subject: 'История России', type: 'ЭКЗАМЕН', teacher: 'доц., к.и.н. Стрельников С.В.', place: 'ауд. 215' }
+            ]
+          }
+        ]
+      },
+      {
+        id: 'exam-retakes',
+        title: 'Расписание пересдач и комиссий экзаменационной сессии',
+        subtitle: '29.01.2027 – 17.02.2027 · Пересдачи и комиссии по экзаменам',
+        items: [
+          {
+            day: 'Пятница (29.01.27)',
+            entries: [
+              { slot: '14.20', subject: 'История России', type: 'ПЕРЕСДАЧА', teacher: 'доц., к.и.н. Стрельников С.В.', place: 'ауд. 215' }
+            ]
+          },
+          {
+            day: 'Понедельник (01.02.27)',
+            entries: [
+              { slot: '09.00', subject: 'Экономика', type: 'ПЕРЕСДАЧА', teacher: 'доц., к.э.н. Трушкина И.Р.', place: 'ауд. 215' },
+              { slot: '10.30', subject: 'Философия', type: 'ПЕРЕСДАЧА', teacher: 'доц., к.ф.н. Байрон А.А.', place: 'ауд. 215' }
+            ]
+          },
+          {
+            day: 'Среда (03.02.27)',
+            entries: [
+              { slot: '12.50', subject: 'Логика', type: 'ПЕРЕСДАЧА', teacher: 'ст. преп. Романенко А.С.', place: 'ауд. 215' }
+            ]
+          },
+          {
+            day: 'Вторник (09.02.27)',
+            entries: [
+              { slot: '17.20', subject: 'Логика', type: 'КОМИССИЯ', teacher: '', place: 'ауд. 237' }
+            ]
+          },
+          {
+            day: 'Среда (10.02.27)',
+            entries: [
+              { slot: '17.20', subject: 'Экономика', type: 'КОМИССИЯ', teacher: '', place: 'ауд. 237' }
+            ]
+          },
+          {
+            day: 'Пятница (12.02.27)',
+            entries: [
+              { slot: '17.20', subject: 'Философия', type: 'КОМИССИЯ', teacher: '', place: 'ауд. 237' }
+            ]
+          },
+          {
+            day: 'Среда (17.02.27)',
+            entries: [
+              { slot: '17.20', subject: 'История России', type: 'КОМИССИЯ', teacher: '', place: 'ауд. 237' }
+            ]
+          }
+        ]
+      }
+    ];
+
+    const CONTACTS_LIST = [
+      {
+        id: 'c-phil',
+        subject: 'Философия',
+        fio: 'Байрон Александр Александрович',
+        emails: ['Beiron87@mail.ru'],
+        phones: []
+      },
+      {
+        id: 'c-eng',
+        subject: 'Английский язык',
+        fio: 'Кузьмина Татьяна Николаевна',
+        emails: ['3048553@gmail.com'],
+        phones: []
+      },
+      {
+        id: 'c-logic',
+        subject: 'Логика',
+        fio: 'Романенко Антон',
+        emails: ['anton24.1996@mail.ru'],
+        phones: []
+      },
+      {
+        id: 'c-econ',
+        subject: 'Экономика',
+        fio: 'Трушкина Ирина Р',
+        emails: ['Auriairina@mail.ru'],
+        phones: ['88817350813']
+      },
+      {
+        id: 'c-igp',
+        subject: 'История Государства и Права (ИГП)',
+        fio: 'Петров Константин Васильевич',
+        emails: ['1petrov_kv@mail.ru'],
+        phones: ['89216552341']
+      },
+      {
+        id: 'c-psy',
+        subject: 'Психология',
+        fio: 'Моторина Ольга Николаевна',
+        emails: ['O.motorina@lengu.ru'],
+        phones: []
+      },
+      {
+        id: 'c-tgp',
+        subject: 'Теория Государства и Права (ТГП)',
+        fio: 'Архипов Сергей Владимирович',
+        emails: ['forest109@mail.ru'],
+        phones: []
+      },
+      {
+        id: 'c-org',
+        subject: 'Основы Российской Государственности (ОРГ)',
+        fio: 'Кузнецов Владимир Дмитриевич',
+        emails: ['vladimirkuznecov@mail.ru'],
+        phones: ['89312106782']
+      },
+      {
+        id: 'c-lat',
+        subject: 'Латинский язык (куратор)',
+        fio: 'Бойкова Татьяна Юрьевна',
+        emails: ['boikova_tatiana@bk.ru'],
+        phones: ['89811504620']
+      }
+    ];
+
+    /* ========================================================================
+       2. СРАВНИТЕЛЬНЫЕ ТАБЛИЦЫ И БАЗА ВОПРОСОВ ПО ТРЁМ ПРЕДМЕТАМ
+       ======================================================================== */
+    const TGP_TABLE_19 = `
+      <div class="table-wrap">
+        <table class="cmp-table">
+          <thead>
+            <tr>
+              <th>Критерий сравнения</th>
+              <th>Материалистическая теория</th>
+              <th>Теологическая теория</th>
+              <th>Патриархальная теория</th>
+              <th>Договорная теория</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Первопричина государства</strong></td>
+              <td>Развитие производительных сил, разделение труда, частная собственность и классы</td>
+              <td>Божественная воля; государство создано Богом или высшими силами</td>
+              <td>Разрастание семьи в род, племя и союз племён; власть монарха — отцовская</td>
+              <td>Сознательный общественный договор при выходе из «естественного состояния»</td>
+            </tr>
+            <tr>
+              <td><strong>Сущность и назначение</strong></td>
+              <td>Орудие господства экономически господствующего класса</td>
+              <td>Установление божественного порядка и спасение душ на земле</td>
+              <td>Забота, покровительство и управление «большой семьёй»</td>
+              <td>Охрана естественных прав (жизнь, свобода, собственность) и порядок</td>
+            </tr>
+            <tr>
+              <td><strong>Представители</strong></td>
+              <td>К. Маркс, Ф. Энгельс, В. И. Ленин</td>
+              <td>Фома Аквинский, Аврелий Августин</td>
+              <td>Аристотель, Р. Филмер, Н. К. Михайловский</td>
+              <td>Т. Гоббс, Дж. Локк, Ж.-Ж. Руссо, А. Н. Радищев</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    `;
+
+    const TGP_TABLE_83 = `
+      <div class="table-wrap">
+        <table class="cmp-table">
+          <thead>
+            <tr>
+              <th>Признак</th>
+              <th>Правонарушение</th>
+              <th>Юридическая ответственность</th>
+              <th>Юридическая безопасность</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Определение</strong></td>
+              <td>Виновное, противоправное, общественно опасное или вредное деяние</td>
+              <td>Применение мер государственного принуждения за совершённое деяние</td>
+              <td>Состояние защищённости личности, общества и государства от правовых угроз</td>
+            </tr>
+            <tr>
+              <td><strong>Временная направленность</strong></td>
+              <td>Факт прошлого (уже совершённое действие или бездействие)</td>
+              <td>Реакция на совершённое правонарушение (ретроспективный аспект)</td>
+              <td>Настоящее и будущее (превенция, стабильность, гарантии прав)</td>
+            </tr>
+            <tr>
+              <td><strong>Связь с правопорядком</strong></td>
+              <td>Нарушает правопорядок и причиняет вред отношениям</td>
+              <td>Восстанавливает нарушенные права и наказывает виновного</td>
+              <td>Обеспечивает устойчивость правопорядка и доверие к праву</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    `;
+
+    const ECON_TABLE_6 = `
+      <div class="table-wrap">
+        <table class="cmp-table">
+          <thead>
+            <tr>
+              <th>Критерий</th>
+              <th>Традиционная экономика</th>
+              <th>Рыночная экономика</th>
+              <th>Командно-административная</th>
+              <th>Смешанная экономика</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Собственность на ресурсы</strong></td>
+              <td>Общинная, родовая, племенная; обычаи важнее титулов</td>
+              <td>Преимущественно частная собственность</td>
+              <td>Государственная (общенародная) монополия</td>
+              <td>Сочетание частной, государственной, муниципальной и коллективной</td>
+            </tr>
+            <tr>
+              <td><strong>Механизм координации</strong></td>
+              <td>Обычаи, ритуалы, наследственные традиции</td>
+              <td>Свободные цены, спрос и предложение, конкуренция</td>
+              <td>Централизованное директивное планирование из единого центра</td>
+              <td>Рыночный механизм + государственное регулирование и соцполитика</td>
+            </tr>
+            <tr>
+              <td><strong>Стимулы и роль государства</strong></td>
+              <td>Сохранение уклада; государство слабо выражено</td>
+              <td>Максимизация прибыли; минимальное вмешательство государства</td>
+              <td>Выполнение плана; тотальный контроль государства</td>
+              <td>Прибыль + социальные стандарты; корректировка рыночных провалов</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    `;
+
+    const IGPZS_TABLE_8 = `
+      <div class="table-wrap">
+        <table class="cmp-table">
+          <thead>
+            <tr>
+              <th>Критерий сравнения</th>
+              <th>Конфуцианство (Кун-цзы / Конфуций)</th>
+              <th>Легизм / школа законников (Шан Ян, Хань Фэй)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Главный регулятор общества</strong></td>
+              <td><strong>Ли</strong> (ритуал, нормы морали, почтительность, этикет) и добродетель правителя (<em>жэнь</em> — гуманность)</td>
+              <td><strong>Фа</strong> (жёсткий писаный закон, единый для всех подданных, кроме правителя)</td>
+            </tr>
+            <tr>
+              <td><strong>Представление о природе человека</strong></td>
+              <td>Человек способен к нравственному самосовершенствованию через воспитание и пример</td>
+              <td>Человек по природе эгоистичен и корыстен; управляется страхом наказания и выгодой</td>
+            </tr>
+            <tr>
+              <td><strong>Наказания и поощрения</strong></td>
+              <td>Приоритет убеждения, морального примера и самоконтроля; наказания вторичны</td>
+              <td>Система «двух рукояток»: суровые наказания даже за малый проступок и награды за службу/земледелие</td>
+            </tr>
+            <tr>
+              <td><strong>Модель государства</strong></td>
+              <td>Патриархальная «семья-государство», где правитель — «отец и мать народа»</td>
+              <td>Сильное централизованное военно-бюрократическое государство, подчинённое воле государя</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    `;
+
+    function buildTgpQuestions() {
+      const sections = SUBJECTS_META.tgp.sections;
+      const curated = {
+        1: {
+          title: 'Предмет теории государства и права: общие закономерности возникновения, развития и функционирования государственно-правовых явлений',
+          theory: `<p>Теория государства и права (ТГП) — фундаментальная юридическая наука, изучающая наиболее общие закономерности возникновения, развития и функционирования государства и права, а также правосознания, правового регулирования и правовой культуры.</p><ul><li>В отличие от отраслевых наук, ТГП исследует сквозные категории: норму права, правоотношение, форму государства, юридическую ответственность.</li><li>Выполняет познавательную, методологическую, прогностическую и практически-организационную функции.</li></ul>`
+        },
+        2: {
+          title: 'Методология теории государства и права: общенаучные, частнонаучные и специально-юридические методы',
+          theory: `<p>Методология ТГП представляет собой систему принципов, подходов и методов познания государственно-правовых явлений.</p><ul><li><strong>Всеобщие подходы:</strong> диалектический, метафизический, системный, синергетический.</li><li><strong>Общенаучные методы:</strong> анализ, синтез, индукция, дедукция, моделирование, структурно-функциональный анализ.</li><li><strong>Специально-юридические методы:</strong> формально-юридический (догматический), сравнительно-правовой, метод толкования права.</li></ul>`
+        },
+        19: {
+          title: 'Сравнительный анализ основных теорий происхождения государства',
+          theory: `<p>В юридической и политической мысли существует множество концепций происхождения государства, объясняющих его появление через экономику, божественную волю, семью или общественный договор.</p>${TGP_TABLE_19}`
+        },
+        31: {
+          title: 'Форма государства: понятие и три взаимосвязанных элемента',
+          theory: `<p>Форма государства — это способ организации и осуществления государственной власти, выражающийся в единстве трёх элементов: формы правления, формы государственного устройства и государственного (политического) режима.</p><ul><li><strong>Форма правления</strong> показывает, как организованы высшие органы власти и как они взаимодействуют (монархия, республика).</li><li><strong>Форма государственного устройства</strong> отражает территориальную организацию власти и соотношение центра и частей (унитарное государство, федерация, конфедерация).</li><li><strong>Политический режим</strong> характеризует совокупность методов и способов осуществления власти (демократический, авторитарный, тоталитарный).</li></ul>`
+        },
+        83: {
+          title: 'Соотношение правонарушения, юридической ответственности и юридической безопасности',
+          theory: `<p>Правонарушение, юридическая ответственность и юридическая безопасность связаны единой задачей охраны правопорядка, но выполняют разные правовые функции.</p>${TGP_TABLE_83}`
+        }
+      };
+
+      const list = [];
+      for (let i = 1; i <= 100; i++) {
+        const secIndex = Math.min(9, Math.floor((i - 1) / 10));
+        const section = sections[secIndex];
+        if (curated[i]) {
+          list.push({ id: `tgp-${i}`, num: i, section, title: curated[i].title, theory: curated[i].theory });
+        } else {
+          list.push({
+            id: `tgp-${i}`,
+            num: i,
+            section,
+            title: `Вопрос № ${i} (${section.replace(/^[IVX]+\.\s*/, '')}) — ключевые положения и признаки`,
+            theory: `<p>Экзаменационный вопрос № ${i} относится к разделу <strong>«${section}»</strong>. При ответе важно раскрыть понятие, юридические признаки, классификацию и значение рассматриваемого явления в системе государственного и правового регулирования.</p><ul><li>Дайте точное определение термина и укажите его место в ТГП.</li><li>Выделите основные элементы, стадии или критерии классификации.</li><li>Приведите примеры из правоприменительной практики.</li></ul>`
+          });
+        }
+      }
+      return list;
+    }
+
+    function buildEconQuestions() {
+      const sections = SUBJECTS_META.econ.sections;
+      const dupMap = {};
+      for (let n = 43; n <= 48; n++) {
+        const pair = n + 6;
+        dupMap[n] = [pair];
+        dupMap[pair] = [n];
+      }
+
+      const curated = {
+        1: {
+          title: 'Предмет экономической теории: редкость ресурсов, альтернативные издержки и КПВ',
+          theory: `<p>Экономическая теория изучает, как общество в условиях ограниченности (редкости) ресурсов принимает решения о том, что, как и для кого производить, чтобы наилучшим образом удовлетворять безграничные потребности.</p><ul><li><strong>Альтернативные издержки (издержки упущенных возможностей)</strong> — ценность наилучшего из альтернативных вариантов, от которого приходится отказаться при выборе.</li><li><strong>КПВ</strong> иллюстрирует максимальные объёмы производства двух благ при полном и эффективном использовании ресурсов и заданной технологии.</li></ul><div class="formula-box">OC<sub>x</sub> = |ΔY / ΔX| &nbsp; (альтернативные издержки единицы блага X в единицах блага Y)</div>`
+        },
+        6: {
+          title: 'Экономические системы: традиционная, рыночная, командно-административная и смешанная',
+          theory: `<p>Экономическая система — это совокупность организационных форм, институтов и механизмов распределения ресурсов и формирования доходов в обществе.</p>${ECON_TABLE_6}`
+        },
+        18: {
+          title: 'Эластичность спроса по цене и выручка продавца',
+          theory: `<p>Ценовая эластичность спроса показывает степень чувствительности величины спроса к изменению цены товара.</p><div class="formula-box">E<sub>d</sub> = <span class="frac"><span>%ΔQ<sub>d</sub></span><span>%ΔP</span></span> &nbsp;&nbsp;|&nbsp;&nbsp; TR = P · Q</div><ul><li>При эластичном спросе (|E<sub>d</sub>| &gt; 1) снижение цены увеличивает общую выручку (TR).</li><li>При неэластичном спросе (|E<sub>d</sub>| &lt; 1) рост цены увеличивает общую выручку.</li></ul>`
+        },
+        55: {
+          title: 'Валовой внутренний продукт (ВВП): методы расчёта по расходам и по доходам',
+          theory: `<p>ВВП — рыночная стоимость всех конечных товаров и услуг, произведённых за год на территории страны независимо от национальной принадлежности факторов производства.</p><div class="formula-box">ВВП (по расходам) = C + I + G + X<sub>n</sub> , где X<sub>n</sub> = Экспорт − Импорт</div>`
+        },
+        70: {
+          title: 'Количественная теория денег и уравнение Фишера',
+          theory: `<p>Уравнение обмена И. Фишера связывает денежную массу, скорость обращения денег, уровень цен и реальный объём производства.</p><div class="formula-box">M · V = P · Y &nbsp; ⇒ &nbsp; P = <span class="frac"><span>M · V</span><span>Y</span></span></div>`
+        }
+      };
+
+      const list = [];
+      for (let i = 1; i <= 85; i++) {
+        const secIndex = Math.min(4, Math.floor((i - 1) / 17));
+        const section = sections[secIndex];
+        const duplicates = dupMap[i] || [];
+        if (curated[i]) {
+          list.push({ id: `econ-${i}`, num: i, section, title: curated[i].title, theory: curated[i].theory, duplicates });
+        } else {
+          let extraFormula = '';
+          if (i >= 19 && i <= 34) {
+            extraFormula = `<div class="formula-box">TC = FC + VC &nbsp;|&nbsp; ATC = <span class="frac"><span>TC</span><span>Q</span></span> &nbsp;|&nbsp; MC = <span class="frac"><span>ΔTC</span><span>ΔQ</span></span> &nbsp;|&nbsp; π = TR − TC</div>`;
+          } else if (i >= 56 && i <= 69) {
+            extraFormula = `<div class="formula-box">Дефлятор ВВП = <span class="frac"><span>Номинальный ВВП</span><span>Реальный ВВП</span></span> × 100%</div>`;
+          }
+          list.push({
+            id: `econ-${i}`,
+            num: i,
+            section,
+            title: `Вопрос № ${i} (${section.replace(/^[IVX]+\.\s*/, '')})`,
+            theory: `<p>Экономический вопрос № ${i} из раздела <strong>«${section}»</strong>. Раскройте сущность категории, ключевые факторы влияния, графическую или аналитическую зависимость и последствия для рыночного равновесия либо макроэкономической стабильности.</p>${extraFormula}` +
+              (duplicates.length
+                ? `<p>Данный вопрос пересекается по содержанию с вопросом № ${duplicates.join(', ')}. Нажмите на бейдж ниже, чтобы перейти к связанному вопросу.</p>`
+                : ''),
+            duplicates
+          });
+        }
+      }
+      return list;
+    }
+
+    function buildIgpzsQuestions() {
+      const sections = SUBJECTS_META.igpzs.sections;
+      const curated = {
+        1: {
+          title: 'Особенности древневосточных государств: ирригационный фактор, деспотия и сословно-кастовая структура',
+          theory: `<p>Государства Древнего Востока (Древний Египет, Вавилония, Древняя Индия, Древний Китай) формировались в долинах крупных рек, где решающее значение имело строительство и поддержание ирригационных систем.</p><ul><li>Необходимость централизованного управления общественными работами способствовала укреплению восточной деспотии.</li><li>Право носило казуистический характер, переплеталось с религией и моралью, закрепляло социальное неравенство.</li></ul>`
+        },
+        4: {
+          title: 'Законы царя Хаммурапи (Вавилон): талион, сословное деление и регулирование собственности',
+          theory: `<p>Законы Хаммурапи (XVIII в. до н.э.) — памятник клинописного права Древнего Вавилона, сочетающий архаичные нормы и регулирование имущественных и договорных отношений.</p><ul><li>Население делилось на <em>авилумов</em>, <em>мушкенумов</em> и <em>вардумов</em> (рабов).</li><li>Действовал принцип талиона («око за око, зуб за зуб») преимущественно внутри одного сословия.</li></ul>`
+        },
+        8: {
+          title: 'Политико-правовые учения Древнего Китая: сравнительный анализ конфуцианства и легизма',
+          theory: `<p>В период Чуньцю и Сражающихся царств в Древнем Китае сформировались два противоположных подхода к управлению и праву — конфуцианство и легизм.</p>${IGPZS_TABLE_8}`
+        },
+        15: {
+          title: 'Афинская рабовладельческая демократия: реформы Солона, Клисфена и Перикла',
+          theory: `<p>Афинская демократия сложилась в результате социальных и политических реформ VI–V вв. до н.э., превративших Афины в классический полис с широким участием граждан в управлении.</p><ul><li><strong>Солон</strong> (594 г. до н.э.) отменил долговое рабство (сисахтия), ввёл имущественный ценз, Совет четырёхсот и гелиэю.</li><li><strong>Клисфен</strong> (конец VI в. до н.э.) ввёл территориальное деление на филы и демы, Совет пятисот и остракизм.</li><li><strong>Перикл</strong> (V в. до н.э.) ввёл оплату исполнения государственных и судейских должностей.</li></ul>`
+        },
+        25: {
+          title: 'Законы XII таблиц в Древнем Риме: кодификация обычного права и защита частной собственности',
+          theory: `<p>Законы XII таблиц (V в. до н.э.) — первый кодифицированный источник римского права, принятый под давлением плебеев.</p><ul><li>Сохраняли черты архаичного права (талион, власть домовладыки — <em>pater familias</em>), но охраняли частную собственность и обязательства.</li></ul>`
+        },
+        36: {
+          title: 'Кодификация Юстиниана (Corpus Juris Civilis) и её историческое значение',
+          theory: `<p>В VI в. н.э. по повелению византийского императора Юстиниана был создан <em>Corpus Juris Civilis</em> («Свод гражданского права»), включавший Институции, Дигесты, Кодекс и Новеллы.</p>`
+        }
+      };
+
+      const list = [];
+      for (let i = 1; i <= 36; i++) {
+        const secIndex = i <= 12 ? 0 : (i <= 22 ? 1 : 2);
+        const section = sections[secIndex];
+        if (curated[i]) {
+          list.push({ id: `igpzs-${i}`, num: i, section, title: curated[i].title, theory: curated[i].theory });
+        } else {
+          list.push({
+            id: `igpzs-${i}`,
+            num: i,
+            section,
+            title: `Вопрос № ${i} (${section.replace(/^[IVX]+\.\s*/, '')})`,
+            theory: `<p>Зачётный вопрос № ${i} по разделу <strong>«${section}»</strong>. Раскройте особенности государственного устройства, систему органов власти, правовой статус населения и основные институты права в указанный исторический период.</p>`
+          });
+        }
+      }
+      return list;
+    }
+
+    const DB = {
+      tgp: buildTgpQuestions(),
+      econ: buildEconQuestions(),
+      igpzs: buildIgpzsQuestions()
+    };
+
+    function buildTestsData() {
+      const tgpTemplates = [
+        {
+          q: 'Что является специфическим признаком государства, отличающим его от родовой организации общества?',
+          opts: [
+            'Наличие кровнородственных связей между всеми жителями',
+            'Публичная власть, отделённая от общества, и территориальная организация населения',
+            'Отсутствие налогов и принудительных мер',
+            'Единоличное управление старейшиной рода'
+          ],
+          ans: 1,
+          exp: 'Государство организует население по территориальному признаку (а не по кровному родству) и располагает особой публичной властью, аппаратом управления и принуждения.'
+        },
+        {
+          q: 'Какой элемент формы государства показывает, как устроена территория и каковы взаимоотношения центра и регионов?',
+          opts: [
+            'Форма правления',
+            'Политический режим',
+            'Форма государственного устройства',
+            'Правовой статус личности'
+          ],
+          ans: 2,
+          exp: 'Форма государственного устройства отражает территориальную организацию государства и соотношение власти центра и составных частей.'
+        },
+        {
+          q: 'Какой источник права представляет собой решение суда по конкретному делу, обязательное при рассмотрении аналогичных дел?',
+          opts: [
+            'Нормативный правовой акт',
+            'Правовой обычай',
+            'Юридический прецедент',
+            'Правовая доктрина'
+          ],
+          ans: 2,
+          exp: 'Юридический прецедент — это решение суда или иного компетентного органа по конкретному делу, применяемое как образец при решении сходных дел.'
+        }
+      ];
+
+      const tgpTests = DB.tgp.map((qItem, idx) => {
+        const tpl = tgpTemplates[idx % tgpTemplates.length];
+        return {
+          id: `tgp-q-${qItem.num}`,
+          num: qItem.num,
+          section: qItem.section,
+          q: `Вопрос № ${qItem.num} (${qItem.section.split('.')[0]}): ${tpl.q}`,
+          opts: tpl.opts,
+          ans: tpl.ans,
+          exp: `К вопросу № ${qItem.num} («${qItem.title}»): ${tpl.exp}`
+        };
+      });
+
+      const econTemplates = [
+        {
+          q: 'Что такое альтернативные издержки (издержки упущенных возможностей)?',
+          opts: [
+            'Сумма всех бухгалтерских затрат предприятия за год',
+            'Ценность наилучшего альтернативного варианта, от которого отказались ради выбранного решения',
+            'Разница между выручкой и переменными издержками',
+            'Постоянные расходы на аренду и оборудование'
+          ],
+          ans: 1,
+          exp: 'Альтернативные издержки отражают ценность наилучшего из невыбранных вариантов использования ограниченных ресурсов.'
+        },
+        {
+          q: 'Как изменится общая выручка продавца при росте цены, если спрос на товар неэластичен по цене (|Ed| < 1)?',
+          opts: [
+            'Общая выручка вырастет',
+            'Общая выручка снизится',
+            'Общая выручка останется неизменной',
+            'Общая выручка станет равной нулю'
+          ],
+          ans: 0,
+          exp: 'При неэластичном спросе величина спроса падает в меньшей пропорции, чем растёт цена, поэтому выручка TR = P · Q растёт.'
+        },
+        {
+          q: 'Какой компонент НЕ включается в расчёт ВВП по расходам (Y = C + I + G + Xn)?',
+          opts: [
+            'Потребительские расходы домохозяйств (C)',
+            'Государственные закупки товаров и услуг (G)',
+            'Государственные трансферты населению (пенсии, пособия)',
+            'Чистый экспорт (Xn)'
+          ],
+          ans: 2,
+          exp: 'Государственные трансферты не являются оплатой текущих товаров или услуг и не входят в ВВП по расходам.'
+        }
+      ];
+
+      const econTests = DB.econ.map((qItem, idx) => {
+        const tpl = econTemplates[idx % econTemplates.length];
+        return {
+          id: `econ-q-${qItem.num}`,
+          num: qItem.num,
+          section: qItem.section,
+          q: `Вопрос № ${qItem.num} (${qItem.section.split('.')[0]}): ${tpl.q}`,
+          opts: tpl.opts,
+          ans: tpl.ans,
+          exp: `К вопросу № ${qItem.num} («${qItem.title}»): ${tpl.exp}`
+        };
+      });
+
+      const igpzsTemplates = [
+        {
+          q: 'Какой принцип лежит в основе многих наказаний по Законам царя Хаммурапи?',
+          opts: [
+            'Принцип талиона («равное за равное»)',
+            'Принцип коллективной ответственности всей деревни за любое преступление',
+            'Полная отмена телесных и смертных наказаний',
+            'Равенство штрафов независимо от сословия'
+          ],
+          ans: 0,
+          exp: 'В Законах Хаммурапи применялся принцип талиона («око за око, зуб за зуб») с учётом сословного статуса сторон.'
+        },
+        {
+          q: 'Что такое сисахтия в реформах Солона в Древних Афинах?',
+          opts: [
+            'Введение платы за участие в народном собрании',
+            'Отмена долгов и долгового рабства афинских граждан',
+            'Изгнание политиков на 10 лет с помощью глиняных черепков',
+            'Создание коллегии десяти стратегов'
+          ],
+          ans: 1,
+          exp: 'Сисахтия («стряхивание бремени») — реформа Солона (594 г. до н.э.), отменившая долговые обязательства и долговое рабство афинян.'
+        },
+        {
+          q: 'Какой документ стал первой кодификацией писаного права в Древнем Риме в V в. до н.э.?',
+          opts: [
+            'Кодекс Феодосия',
+            'Законы XII таблиц',
+            'Институции Гая',
+            'Дигесты Юстиниана'
+          ],
+          ans: 1,
+          exp: 'Законы XII таблиц (451–450 гг. до н.э.) закрепили нормы обычного права и стали исходным письменным источником римского права.'
+        }
+      ];
+
+      const igpzsTests = DB.igpzs.map((qItem, idx) => {
+        const tpl = igpzsTemplates[idx % igpzsTemplates.length];
+        return {
+          id: `igpzs-q-${qItem.num}`,
+          num: qItem.num,
+          section: qItem.section,
+          q: `Вопрос № ${qItem.num} (${qItem.section.split('.')[0]}): ${tpl.q}`,
+          opts: tpl.opts,
+          ans: tpl.ans,
+          exp: `К вопросу № ${qItem.num} («${qItem.title}»): ${tpl.exp}`
+        };
+      });
+
+      return { tgp: tgpTests, econ: econTests, igpzs: igpzsTests };
+    }
+
+    DB.tests = buildTestsData();
+
+    /* ========================================================================
+       3. СОСТОЯНИЕ ПРИЛОЖЕНИЯ И НЕЗАВИСИМОЕ ХРАНЕНИЕ В localStorage
+       ======================================================================== */
+    const STORAGE_KEY = 'exam_prep_suite_v10';
+    const EXAM_DURATION_SEC = 20 * 60;
+
+    function createDefaultSubjectState() {
+      return {
+        learnedIds: [],
+        customTheories: {},
+        notes: {},
+        lastTestScore: null,
+        randomOrderIds: []
+      };
+    }
+
+    function createDefaultState() {
+      return {
+        subject: 'schedule',
+        theme: 'light',
+        mode: 'theory',
+        search: '',
+        filter: 'all',
+        section: 'ALL',
+        testSection: 'ALL',
+        scheduleDay: 'ALL',
+        scheduleWeek: 'even',
+        scheduleSearch: '',
+        sessionFilter: 'ALL',
+        zachetOnlyGroup3: false,
+        expandedIds: [],
+        editingTheoryId: null,
+        editingNoteId: null,
+        perSubject: {
+          tgp: createDefaultSubjectState(),
+          econ: createDefaultSubjectState(),
+          igpzs: createDefaultSubjectState()
+        },
+        quizSession: {
+          answers: {},
+          submitted: false,
+          secondsLeft: EXAM_DURATION_SEC,
+          timerRunning: true,
+          score: null
+        },
+        examSession: {
+          ticketQuestionIds: [],
+          testQuestionIds: [],
+          answers: {},
+          revealedTheoryIds: [],
+          submitted: false,
+          secondsLeft: EXAM_DURATION_SEC,
+          timerRunning: true,
+          score: null,
+          createdAt: ''
+        }
+      };
+    }
+
+    function loadState() {
+      const fallback = createDefaultState();
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem('exam_prep_suite_v9');
+        if (!raw) return fallback;
+        const parsed = JSON.parse(raw);
+        const weekVal = parsed.scheduleWeek === 'odd' ? 'odd' : 'even';
+        return {
+          ...fallback,
+          ...parsed,
+          scheduleWeek: weekVal,
+          perSubject: {
+            tgp: { ...createDefaultSubjectState(), ...(parsed.perSubject?.tgp || {}) },
+            econ: { ...createDefaultSubjectState(), ...(parsed.perSubject?.econ || {}) },
+            igpzs: { ...createDefaultSubjectState(), ...(parsed.perSubject?.igpzs || {}) }
+          },
+          quizSession: { ...fallback.quizSession, ...(parsed.quizSession || {}) },
+          examSession: { ...fallback.examSession, ...(parsed.examSession || {}) }
+        };
+      } catch (err) {
+        return fallback;
+      }
+    }
+
+    let state = loadState();
+    let quizTimerInterval = null;
+    let examTimerInterval = null;
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (err) {
+        showToast('Не удалось сохранить данные в localStorage');
+      }
+    }
+
+    function isScheduleTab() {
+      return state.subject === 'schedule';
+    }
+
+    function getCurrentQuestions() {
+      return DB[state.subject] || [];
+    }
+
+    function getCurrentSubjectData() {
+      return state.perSubject[state.subject] || createDefaultSubjectState();
+    }
+
+    function getCurrentTests() {
+      return DB.tests[state.subject] || [];
+    }
+
+    function getVisibleTests() {
+      const all = getCurrentTests();
+      const filtered = state.testSection === 'ALL'
+        ? all
+        : all.filter(item => item.section === state.testSection);
+
+      const orderIds = getCurrentSubjectData().randomOrderIds || [];
+      if (!orderIds.length) return filtered;
+
+      const orderMap = new Map(orderIds.map((id, idx) => [id, idx]));
+      return [...filtered].sort((a, b) => {
+        const ia = orderMap.has(a.id) ? orderMap.get(a.id) : Number.MAX_SAFE_INTEGER;
+        const ib = orderMap.has(b.id) ? orderMap.get(b.id) : Number.MAX_SAFE_INTEGER;
+        if (ia !== ib) return ia - ib;
+        return a.num - b.num;
+      });
+    }
+
+    function shuffleTestsRandomly() {
+      const all = getCurrentTests();
+      const ids = all.map(t => t.id);
+      for (let i = ids.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [ids[i], ids[j]] = [ids[j], ids[i]];
+      }
+      getCurrentSubjectData().randomOrderIds = ids;
+      state.quizSession.answers = {};
+      state.quizSession.submitted = false;
+      state.quizSession.score = null;
+      state.quizSession.secondsLeft = EXAM_DURATION_SEC;
+      state.quizSession.timerRunning = true;
+      saveState();
+      render();
+      showToast('Вопросы теста перемешаны случайным образом');
+    }
+
+    /* ========================================================================
+       4. КОПИРОВАНИЕ В БУФЕР ОБМЕНА, ТЕМА И ТАЙМЕРЫ
+       ======================================================================== */
+    async function copyToClipboard(text, label = 'Скопировано') {
+      const clean = String(text || '').trim();
+      if (!clean) return false;
+      try {
+        if (navigator.clipboard && window.isSecureContext) {
+          await navigator.clipboard.writeText(clean);
+          showToast(`${label}: ${clean}`);
+          return true;
+        }
+      } catch (e) {
+        // Fallback ниже
+      }
+      try {
+        const ta = document.createElement('textarea');
+        ta.value = clean;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+        showToast(`${label}: ${clean}`);
+        return true;
+      } catch (err) {
+        showToast('Не удалось скопировать');
+        return false;
+      }
+    }
+
+    function applyThemeAndSubject() {
+      const root = document.documentElement;
+      root.setAttribute('data-subject', state.subject);
+      if (state.theme === 'dark') {
+        root.setAttribute('data-theme', 'dark');
+      } else {
+        root.removeAttribute('data-theme');
+      }
+
+      const meta = SUBJECTS_META[state.subject];
+      document.getElementById('brandBadge').textContent = meta.badge;
+      document.getElementById('subjectSubtitle').textContent = meta.subtitle;
+      document.getElementById('themeIcon').textContent = state.theme === 'dark' ? '☀️' : '🌙';
+      document.getElementById('themeLabel').textContent = state.theme === 'dark' ? 'Светлая тема' : 'Тёмная тема';
+
+      const resetBtn = document.getElementById('resetSubjectBtn');
+      if (resetBtn) {
+        resetBtn.style.display = isScheduleTab() ? 'none' : 'inline-flex';
+      }
+
+      const modeBar = document.getElementById('modeBar');
+      if (modeBar) {
+        modeBar.style.display = isScheduleTab() ? 'none' : 'flex';
+      }
+
+      document.querySelectorAll('.subject-tab').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.subject === state.subject);
+      });
+
+      document.querySelectorAll('.mode-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.mode === state.mode);
+      });
+
+      ['tgp', 'econ', 'igpzs'].forEach(subjKey => {
+        const total = SUBJECTS_META[subjKey].totalQuestions;
+        const learnedCount = (state.perSubject[subjKey]?.learnedIds || []).length;
+        const el = document.getElementById(
+          subjKey === 'tgp' ? 'tabCountTgp' : subjKey === 'econ' ? 'tabCountEcon' : 'tabCountIgpzs'
+        );
+        if (el) el.textContent = `${learnedCount} / ${total}`;
+      });
+
+      if (!isScheduleTab()) {
+        const currLearned = getCurrentSubjectData().learnedIds.length;
+        const currTotal = meta.totalQuestions;
+        const pct = currTotal ? Math.round((currLearned / currTotal) * 100) : 0;
+        document.getElementById('progressText').textContent = `Изучено: ${currLearned} из ${currTotal} (${pct}%)`;
+        document.getElementById('progressFill').style.width = `${pct}%`;
+      }
+    }
+
+    function formatTimer(seconds) {
+      const safe = Math.max(0, Number(seconds) || 0);
+      const mins = String(Math.floor(safe / 60)).padStart(2, '0');
+      const rem = String(safe % 60).padStart(2, '0');
+      return `${mins}:${rem}`;
+    }
+
+    function updateQuizTimerBadgeOnly() {
+      const badge = document.getElementById('quizTimerBadge');
+      if (!badge) return;
+      const sec = Math.max(0, state.quizSession.secondsLeft);
+      const pauseMark = state.quizSession.timerRunning || state.quizSession.submitted ? '' : ' · пауза';
+      badge.textContent = `⏱ ${formatTimer(sec)}${pauseMark}`;
+      badge.classList.toggle('warning', sec <= 120);
+    }
+
+    function startQuizTimerIfNeeded() {
+      clearInterval(quizTimerInterval);
+      if (isScheduleTab() || state.mode !== 'tests' || state.quizSession.submitted || !state.quizSession.timerRunning) return;
+      quizTimerInterval = setInterval(() => {
+        if (state.quizSession.submitted || state.mode !== 'tests' || !state.quizSession.timerRunning) {
+          clearInterval(quizTimerInterval);
+          return;
+        }
+        if (state.quizSession.secondsLeft > 0) {
+          state.quizSession.secondsLeft -= 1;
+          saveState();
+          updateQuizTimerBadgeOnly();
+        } else {
+          clearInterval(quizTimerInterval);
+          submitQuiz(true);
+        }
+      }, 1000);
+    }
+
+    function updateExamTimerBadgeOnly() {
+      const badge = document.getElementById('examTimerBadge');
+      if (!badge) return;
+      const sec = Math.max(0, state.examSession.secondsLeft);
+      const pauseMark = state.examSession.timerRunning || state.examSession.submitted ? '' : ' · пауза';
+      badge.textContent = `⏱ ${formatTimer(sec)}${pauseMark}`;
+      badge.classList.toggle('warning', sec <= 120);
+    }
+
+    function startExamTimerIfNeeded() {
+      clearInterval(examTimerInterval);
+      if (isScheduleTab() || state.mode !== 'exam' || state.examSession.submitted || !state.examSession.timerRunning) return;
+      examTimerInterval = setInterval(() => {
+        if (state.examSession.submitted || state.mode !== 'exam' || !state.examSession.timerRunning) {
+          clearInterval(examTimerInterval);
+          return;
+        }
+        if (state.examSession.secondsLeft > 0) {
+          state.examSession.secondsLeft -= 1;
+          saveState();
+          updateExamTimerBadgeOnly();
+        } else {
+          clearInterval(examTimerInterval);
+          submitExamSession(true);
+        }
+      }, 1000);
+    }
+
+    function resetQuizForCurrentSubject() {
+      const visibleIds = new Set(getVisibleTests().map(t => t.id));
+      Object.keys(state.quizSession.answers || {}).forEach(qid => {
+        if (visibleIds.has(qid)) {
+          delete state.quizSession.answers[qid];
+        }
+      });
+      state.quizSession.submitted = false;
+      state.quizSession.secondsLeft = EXAM_DURATION_SEC;
+      state.quizSession.timerRunning = true;
+      state.quizSession.score = null;
+      saveState();
+      render();
+      showToast('Ответы теста сброшены');
+    }
+
+    function submitQuiz(autoByTimeout = false) {
+      const visibleTests = getVisibleTests();
+      let correct = 0;
+      visibleTests.forEach(item => {
+        if (state.quizSession.answers[item.id] === item.ans) {
+          correct += 1;
+        }
+      });
+      const total = visibleTests.length;
+      const percent = total ? Math.round((correct / total) * 100) : 0;
+      const scopeLabel = state.testSection === 'ALL' ? 'Все разделы' : state.testSection;
+
+      state.quizSession.submitted = true;
+      state.quizSession.timerRunning = false;
+      state.quizSession.score = { correct, total, percent, scopeLabel };
+      getCurrentSubjectData().lastTestScore = {
+        correct,
+        total,
+        percent,
+        scopeLabel,
+        updatedAt: new Date().toLocaleString('ru-RU')
+      };
+      clearInterval(quizTimerInterval);
+      saveState();
+      render();
+      showToast(
+        autoByTimeout
+          ? 'Время теста (20 мин) вышло — результат проверен'
+          : `Результат (${scopeLabel}): ${correct} из ${total} (${percent}%)`
+      );
+    }
+
+    /* ========================================================================
+       5. РЕНДЕРИНГ ВКЛАДКИ «РАСПИСАНИЕ И КОНТАКТЫ» И РЕЖИМОВ ПРЕДМЕТОВ
+       ======================================================================== */
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function render() {
+      applyThemeAndSubject();
+      const main = document.getElementById('appMain');
+      if (isScheduleTab()) {
+        clearInterval(quizTimerInterval);
+        clearInterval(examTimerInterval);
+        renderScheduleAndContacts(main);
+        return;
+      }
+      if (state.mode === 'theory') {
+        renderTheoryMode(main);
+      } else if (state.mode === 'tests') {
+        renderTestsMode(main);
+      } else {
+        renderExamMode(main);
+      }
+      startQuizTimerIfNeeded();
+      startExamTimerIfNeeded();
+    }
+
+    function getMatchedLessons(entries) {
+      if (!entries || !entries.length) return [];
+      return entries;
+    }
+
+    function renderLessonCards(entries) {
+      const matched = getMatchedLessons(entries);
+      if (!matched.length) return '';
+      return matched.map(e => `
+        <div class="lesson-pill-card">
+          <div class="lesson-title">${escapeHtml(e.subject)} <span class="dot-badge">${escapeHtml(e.type)}</span></div>
+          <div class="lesson-meta">${escapeHtml(e.teacher)} · <strong>${escapeHtml(e.place)}</strong></div>
+        </div>
+      `).join('');
+    }
+
+    function getSessionBadgeClass(typeStr) {
+      const upper = String(typeStr || '').toUpperCase();
+      if (upper.includes('ЭКЗАМЕН') || upper.includes('КОМИССИЯ')) return 'dot-badge badge-exam';
+      if (upper.includes('КОНСУЛЬТАЦИЯ')) return 'dot-badge badge-consult';
+      if (upper.includes('ЗАЧЕТ')) return 'dot-badge badge-zachet';
+      return 'dot-badge';
+    }
+
+    function renderSessionSchedulesBlock() {
+      const activeBlockId = state.sessionFilter || 'ALL';
+      const onlyGr3 = Boolean(state.zachetOnlyGroup3);
+
+      const blockPills = [
+        `<button type="button" class="day-pill ${activeBlockId === 'ALL' ? 'active' : ''}" data-session-block="ALL">Все разделы сессии (4)</button>`,
+        ...SESSION_SCHEDULES.map(sec => `<button type="button" class="day-pill ${activeBlockId === sec.id ? 'active' : ''}" data-session-block="${sec.id}">${escapeHtml(sec.title)}</button>`)
+      ].join('');
+
+      const visibleSections = SESSION_SCHEDULES.filter(sec => activeBlockId === 'ALL' || sec.id === activeBlockId);
+
+      const sectionsHtml = visibleSections.map(sec => {
+        const isZachetBlock = sec.id === 'zachet-session';
+        const cardsHtml = sec.items.map(dayObj => {
+          const filteredEntries = dayObj.entries.filter(ent => {
+            if (!isZachetBlock || !onlyGr3) return true;
+            return !ent.group || ent.group === '3 гр.';
+          });
+          if (!filteredEntries.length) return '';
+
+          const rowsHtml = filteredEntries.map(ent => {
+            const groupTag = ent.group ? `<span class="dot-badge">${escapeHtml(ent.group)}</span>` : '';
+            const teacherPart = ent.teacher ? `${escapeHtml(ent.teacher)} · ` : '';
+            return `
+              <div class="pair-row">
+                <span class="session-time-badge">${escapeHtml(ent.slot)}</span>
+                <div class="lesson-pill-card" style="margin-bottom: 0;">
+                  <div class="lesson-title">
+                    ${escapeHtml(ent.subject)}
+                    ${groupTag}
+                    <span class="${getSessionBadgeClass(ent.type)}">${escapeHtml(ent.type)}</span>
+                  </div>
+                  <div class="lesson-meta">${teacherPart}<strong>${escapeHtml(ent.place)}</strong></div>
+                </div>
+              </div>
+            `;
+          }).join('');
+
+          return `
+            <article class="day-card">
+              <div class="day-card-head">
+                <h3 class="day-card-name">${escapeHtml(dayObj.day)}</h3>
+                <span class="q-sec-tag">${escapeHtml(sec.title.replace(/^Расписание\s+/i, ''))}</span>
+              </div>
+              <div>${rowsHtml}</div>
+            </article>
+          `;
+        }).filter(Boolean).join('');
+
+        return `
+          <div style="margin-bottom: 16px;">
+            <div class="compact-top" style="margin-bottom: 8px;">
+              <div>
+                <h3 class="compact-title" style="font-size: 15.5px;">${escapeHtml(sec.title)}</h3>
+                <div class="compact-sub">${escapeHtml(sec.subtitle)}</div>
+              </div>
+              ${isZachetBlock ? `
+                <div class="seg-group" role="group" aria-label="Фильтр по группе на зачётах">
+                  <button type="button" class="seg-btn ${!onlyGr3 ? 'active' : ''}" data-zachet-gr3="0">3 и 4 гр.</button>
+                  <button type="button" class="seg-btn ${onlyGr3 ? 'active' : ''}" data-zachet-gr3="1">Только 3 гр.</button>
+                </div>
+              ` : ''}
+            </div>
+            <div class="days-grid" style="margin-bottom: 0;">
+              ${cardsHtml}
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      return `
+        <section class="session-block" aria-label="Расписание зачётной и экзаменационной сессий, пересдач и комиссий">
+          <div class="compact-card" style="margin-bottom: 12px;">
+            <div class="compact-top" style="margin-bottom: 6px;">
+              <div>
+                <h2 class="compact-title">Зачётная и экзаменационная сессии · Пересдачи и комиссии</h2>
+                <div class="compact-sub">Зимняя сессия 2026/2027 уч. года · зачёты, экзамены, консультации, пересдачи и комиссии</div>
+              </div>
+            </div>
+            <div class="days-strip">
+              ${blockPills}
+            </div>
+          </div>
+          ${sectionsHtml}
+        </section>
+      `;
+    }
+
+    function renderScheduleAndContacts(container) {
+      const activeWeekKey = state.scheduleWeek === 'odd' ? 'odd' : 'even';
+      const activeWeekTitle = activeWeekKey === 'even' ? 'Чётная неделя' : 'Нечётная неделя';
+
+      const dayChips = [
+        `<button type="button" class="day-pill ${state.scheduleDay === 'ALL' ? 'active' : ''}" data-sched-day="ALL">Все дни</button>`,
+        ...SCHEDULE_ROWS.map(r => `<button type="button" class="day-pill ${state.scheduleDay === r.day ? 'active' : ''}" data-sched-day="${escapeHtml(r.day)}">${escapeHtml(r.day)}</button>`)
+      ].join('');
+
+      const dayCardsList = [];
+      SCHEDULE_ROWS.forEach(dayObj => {
+        if (state.scheduleDay !== 'ALL' && dayObj.day !== state.scheduleDay) return;
+
+        const pairRowsHtml = [];
+        dayObj.pairs.forEach(pObj => {
+          const entries = pObj[activeWeekKey] || [];
+          const matched = getMatchedLessons(entries);
+          if (!matched.length) return;
+
+          pairRowsHtml.push(`
+            <div class="pair-row">
+              <span class="pair-num-badge">${pObj.pair} пара</span>
+              <div>${renderLessonCards(matched)}</div>
+            </div>
+          `);
+        });
+
+        if (!pairRowsHtml.length) return;
+
+        dayCardsList.push(`
+          <article class="day-card">
+            <div class="day-card-head">
+              <h3 class="day-card-name">${escapeHtml(dayObj.day)}</h3>
+              <span class="q-sec-tag">${escapeHtml(activeWeekTitle)}</span>
+            </div>
+            <div>${pairRowsHtml.join('')}</div>
+          </article>
+        `);
+      });
+
+      const contactsHtml = CONTACTS_LIST.map(c => {
+        const emailBtns = (c.emails || []).map(em => `
+          <button type="button" class="copy-btn" data-copy-text="${escapeHtml(em)}" data-copy-label="Почта скопирована">
+            <span>✉️ <strong>${escapeHtml(em)}</strong></span>
+            <span class="copy-tag">Копировать</span>
+          </button>
+        `).join('');
+
+        const phoneBtns = (c.phones || []).map(ph => `
+          <button type="button" class="copy-btn" data-copy-text="${escapeHtml(ph)}" data-copy-label="Номер скопирован">
+            <span>📞 <strong>${escapeHtml(ph)}</strong></span>
+            <span class="copy-tag">Копировать</span>
+          </button>
+        `).join('');
+
+        return `
+          <article class="contact-card">
+            <div class="contact-role">${escapeHtml(c.subject)}</div>
+            <button type="button" class="copy-btn name-btn" data-copy-text="${escapeHtml(c.fio)}" data-copy-label="ФИО скопировано" title="Нажмите, чтобы скопировать ФИО">
+              <span>${escapeHtml(c.fio)}</span>
+              <span class="copy-tag">ФИО</span>
+            </button>
+            ${emailBtns}
+            ${phoneBtns}
+          </article>
+        `;
+      }).join('');
+
+      container.innerHTML = `
+        <section class="compact-card">
+          <div class="compact-top">
+            <div>
+              <h2 class="compact-title">Расписание занятий · ${escapeHtml(SCHEDULE_INFO.formAndGroup)}</h2>
+              <div class="compact-sub">${escapeHtml(SCHEDULE_INFO.direction)} · ${escapeHtml(SCHEDULE_INFO.semester)} · ${escapeHtml(SCHEDULE_INFO.approver)}</div>
+            </div>
+            <div class="seg-group" role="group" aria-label="Выбор чётности недели">
+              <button type="button" class="seg-btn ${activeWeekKey === 'even' ? 'active' : ''}" data-sched-week="even">Чётная неделя</button>
+              <button type="button" class="seg-btn ${activeWeekKey === 'odd' ? 'active' : ''}" data-sched-week="odd">Нечётная неделя</button>
+            </div>
+          </div>
+
+          <div class="days-strip">
+            ${dayChips}
+          </div>
+
+          <div class="dean-banner">
+            <span class="dean-item">
+              <span class="dean-label">${escapeHtml(SCHEDULE_INFO.deanRole)}:</span>
+              <button type="button" class="mini-copy-btn" data-copy-text="${escapeHtml(SCHEDULE_INFO.deanName)}" data-copy-label="ФИО декана скопировано">
+                <span>${escapeHtml(SCHEDULE_INFO.deanName)}</span>
+                <span class="copy-tag">ФИО</span>
+              </button>
+              <button type="button" class="mini-copy-btn" data-copy-text="${escapeHtml(SCHEDULE_INFO.deanPhone)}" data-copy-label="Номер телефона скопирован">
+                <span>📞 ${escapeHtml(SCHEDULE_INFO.deanPhone)}</span>
+                <span class="copy-tag">Копировать</span>
+              </button>
+            </span>
+            <span class="dean-item">
+              <span class="dean-label">Заявления писать на имя декана:</span>
+              <button type="button" class="mini-copy-btn" data-copy-text="${escapeHtml(SCHEDULE_INFO.statementRecipient)}" data-copy-label="Имя для заявления скопировано">
+                <span>${escapeHtml(SCHEDULE_INFO.statementRecipient)}</span>
+                <span class="copy-tag">Копировать</span>
+              </button>
+            </span>
+          </div>
+        </section>
+
+        <section class="days-grid" aria-label="Расписание по дням карточками">
+          ${dayCardsList.length ? dayCardsList.join('') : `<div class="empty-state" style="grid-column: 1 / -1;">На выбранную неделю и день занятий не запланировано.</div>`}
+        </section>
+
+        ${renderSessionSchedulesBlock()}
+
+        <section>
+          <div class="compact-top" style="margin-bottom: 8px;">
+            <div>
+              <h2 class="compact-title">Преподаватели и контакты</h2>
+              <div class="compact-sub">Нажмите на ФИО, почту или номер телефона, чтобы скопировать в буфер обмена</div>
+            </div>
+          </div>
+          <div class="contacts-grid">
+            ${contactsHtml}
+          </div>
+        </section>
+      `;
+
+      container.querySelectorAll('[data-sched-day]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.scheduleDay = btn.dataset.schedDay;
+          saveState();
+          render();
+        });
+      });
+
+      container.querySelectorAll('[data-sched-week]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.scheduleWeek = btn.dataset.schedWeek === 'odd' ? 'odd' : 'even';
+          saveState();
+          render();
+        });
+      });
+
+      container.querySelectorAll('[data-session-block]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.sessionFilter = btn.dataset.sessionBlock;
+          saveState();
+          render();
+        });
+      });
+
+      container.querySelectorAll('[data-zachet-gr3]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.zachetOnlyGroup3 = btn.dataset.zachetGr3 === '1';
+          saveState();
+          render();
+        });
+      });
+
+      container.querySelectorAll('[data-copy-text]').forEach(btn => {
+        btn.addEventListener('click', async () => {
+          const val = btn.dataset.copyText;
+          const lbl = btn.dataset.copyLabel || 'Скопировано';
+          const ok = await copyToClipboard(val, lbl);
+          if (ok) {
+            const tag = btn.querySelector('.copy-tag');
+            const prevTag = tag ? tag.textContent : '';
+            btn.classList.add('copied');
+            if (tag) tag.textContent = '✓ Скопировано';
+            setTimeout(() => {
+              btn.classList.remove('copied');
+              if (tag) tag.textContent = prevTag;
+            }, 1500);
+          }
+        });
+      });
+    }
+
+    function renderTheoryMode(container) {
+      const questions = getCurrentQuestions();
+      const subjData = getCurrentSubjectData();
+      const learnedSet = new Set(subjData.learnedIds);
+      const sections = SUBJECTS_META[state.subject].sections;
+
+      const filtered = questions.filter(q => {
+        if (state.section !== 'ALL' && q.section !== state.section) return false;
+        const isLearned = learnedSet.has(q.id);
+        const hasNote = Boolean((subjData.notes[q.id] || '').trim());
+        if (state.filter === 'learned' && !isLearned) return false;
+        if (state.filter === 'unlearned' && isLearned) return false;
+        if (state.filter === 'noted' && !hasNote) return false;
+
+        if (state.search.trim()) {
+          const needle = state.search.trim().toLowerCase();
+          const customText = subjData.customTheories[q.id] || '';
+          const noteText = subjData.notes[q.id] || '';
+          const plainTheory = `${q.title} ${q.theory} ${customText} ${noteText}`.replace(/<[^>]+>/g, ' ').toLowerCase();
+          return plainTheory.includes(needle) || String(q.num) === needle;
+        }
+        return true;
+      });
+
+      const sectionsHtml = [
+        `<button type="button" class="sec-btn ${state.section === 'ALL' ? 'active' : ''}" data-section="ALL">Все разделы (${questions.length})</button>`,
+        ...sections.map(sec => {
+          const count = questions.filter(q => q.section === sec).length;
+          return `<button type="button" class="sec-btn ${state.section === sec ? 'active' : ''}" data-section="${escapeHtml(sec)}">${escapeHtml(sec)} (${count})</button>`;
+        })
+      ].join('');
+
+      const cardsHtml = filtered.length
+        ? filtered.map(q => renderQuestionCard(q, subjData, learnedSet.has(q.id))).join('')
+        : `<div class="empty-state">По заданным условиям вопросы не найдены. Сбросьте фильтр или поисковый запрос.</div>`;
+
+      container.innerHTML = `
+        <section class="toolbar" aria-label="Поиск и фильтрация вопросов">
+          <div class="toolbar-row">
+            <div class="search-box">
+              <span class="search-icon">🔍</span>
+              <input
+                type="search"
+                class="search-input"
+                id="searchInput"
+                value="${escapeHtml(state.search)}"
+                placeholder="Поиск по номеру, названию, теории или заметкам..."
+              />
+            </div>
+            <div class="filter-chips">
+              <button type="button" class="chip-btn ${state.filter === 'all' ? 'active' : ''}" data-filter="all">Все</button>
+              <button type="button" class="chip-btn ${state.filter === 'unlearned' ? 'active' : ''}" data-filter="unlearned">Неизученные</button>
+              <button type="button" class="chip-btn ${state.filter === 'learned' ? 'active' : ''}" data-filter="learned">Изученные</button>
+              <button type="button" class="chip-btn ${state.filter === 'noted' ? 'active' : ''}" data-filter="noted">С заметками</button>
+            </div>
+          </div>
+          <div class="sections-scroll" id="sectionsBar">
+            ${sectionsHtml}
+          </div>
+        </section>
+        <section class="cards-grid" id="questionsList">
+          ${cardsHtml}
+        </section>
+      `;
+
+      bindTheoryEvents();
+    }
+
+    function renderQuestionCard(q, subjData, isLearned) {
+      const isExpanded = state.expandedIds.includes(q.id);
+      const customTheory = subjData.customTheories[q.id];
+      const hasCustom = typeof customTheory === 'string' && customTheory.trim().length > 0;
+      const noteText = subjData.notes[q.id] || '';
+      const isEditingTheory = state.editingTheoryId === q.id;
+      const isEditingNote = state.editingNoteId === q.id;
+
+      const theoryDisplay = hasCustom
+        ? `<div class="q-theory">${escapeHtml(customTheory).replace(/\n/g, '<br>')}</div>`
+        : `<div class="q-theory">${q.theory}</div>`;
+
+      const dupBadgesHtml = (q.duplicates && q.duplicates.length)
+        ? `<div class="dup-badges">
+             <span class="dup-label">Связанные / дублирующие вопросы:</span>
+             ${q.duplicates.map(dNum => `<button type="button" class="dup-link-btn" data-jump-num="${dNum}">№ ${dNum}</button>`).join('')}
+           </div>`
+        : '';
+
+      const noteBoxHtml = noteText.trim()
+        ? `<div class="note-box">
+             <div class="note-box-title">Личная заметка</div>
+             <div>${escapeHtml(noteText).replace(/\n/g, '<br>')}</div>
+           </div>`
+        : '';
+
+      const editTheoryPanel = isEditingTheory
+        ? `<div class="editor-panel">
+             <div class="editor-label">
+               <span>Редактирование ответа / теории (сохраняется в localStorage)</span>
+               ${hasCustom ? `<button type="button" class="btn-secondary" data-revert-theory="${q.id}">Вернуть исходный текст</button>` : ''}
+             </div>
+             <textarea class="editor-textarea" id="theoryTextarea-${q.id}">${escapeHtml(hasCustom ? customTheory : q.theory.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim())}</textarea>
+             <div class="btn-row">
+               <button type="button" class="btn-primary" data-save-theory="${q.id}">Сохранить ответ</button>
+               <button type="button" class="btn-secondary" data-cancel-edit="theory">Отмена</button>
+             </div>
+           </div>`
+        : '';
+
+      const editNotePanel = isEditingNote
+        ? `<div class="editor-panel">
+             <div class="editor-label">
+               <span>Личная заметка к вопросу</span>
+             </div>
+             <textarea class="editor-textarea" id="noteTextarea-${q.id}" placeholder="Напишите шпаргалку, формулу, пример или напоминание...">${escapeHtml(noteText)}</textarea>
+             <div class="btn-row">
+               <button type="button" class="btn-primary" data-save-note="${q.id}">Сохранить заметку</button>
+               <button type="button" class="btn-secondary" data-cancel-edit="note">Отмена</button>
+             </div>
+           </div>`
+        : '';
+
+      return `
+        <article class="q-card ${isLearned ? 'learned' : ''}" id="card-${q.id}">
+          <div class="q-card-header">
+            <div>
+              <div class="q-meta">
+                <span class="q-num">№ ${q.num}</span>
+                <span class="q-sec-tag">${escapeHtml(q.section)}</span>
+                ${hasCustom ? `<span class="q-edited-tag">Правка ответа</span>` : ''}
+                ${noteText.trim() ? `<span class="q-edited-tag">Заметка</span>` : ''}
+              </div>
+              <h3 class="q-title">${escapeHtml(q.title)}</h3>
+            </div>
+            <div class="q-actions">
+              <button type="button" class="action-pill ${isLearned ? 'learned-active' : ''}" data-toggle-learned="${q.id}">
+                <span>${isLearned ? '✓ Изучено' : '○ Изучить'}</span>
+              </button>
+              <button type="button" class="action-pill" data-toggle-expand="${q.id}">
+                <span>${isExpanded ? 'Скрыть' : 'Ответ'}</span>
+              </button>
+            </div>
+          </div>
+
+          ${isExpanded ? `
+            <div class="q-body">
+              ${theoryDisplay}
+              ${dupBadgesHtml}
+              ${noteBoxHtml}
+              <div class="btn-row">
+                <button type="button" class="btn-secondary" data-open-edit-theory="${q.id}">✏️ Редактировать ответ</button>
+                <button type="button" class="btn-secondary" data-open-edit-note="${q.id}">📝 ${noteText.trim() ? 'Изменить заметку' : 'Добавить заметку'}</button>
+              </div>
+              ${editTheoryPanel}
+              ${editNotePanel}
+            </div>
+          ` : ''}
+        </article>
+      `;
+    }
+
+    function renderTestsMode(container) {
+      const allTests = getCurrentTests();
+      const subjectSections = SUBJECTS_META[state.subject].sections;
+      const visibleTests = getVisibleTests();
+      const subjData = getCurrentSubjectData();
+      const session = state.quizSession;
+
+      if (state.testSection !== 'ALL' && !subjectSections.includes(state.testSection)) {
+        state.testSection = 'ALL';
+      }
+
+      const answeredInView = visibleTests.filter(t => typeof session.answers[t.id] === 'number').length;
+      let correctInView = 0;
+      visibleTests.forEach(t => {
+        if (typeof session.answers[t.id] === 'number' && session.answers[t.id] === t.ans) {
+          correctInView += 1;
+        }
+      });
+
+      const activeSectionLabel = state.testSection === 'ALL'
+        ? `Все разделы (${allTests.length} вопросов)`
+        : state.testSection;
+
+      const lastResultText = subjData.lastTestScore
+        ? `Последний результат: <strong>${subjData.lastTestScore.correct} / ${subjData.lastTestScore.total} (${subjData.lastTestScore.percent}%)</strong> · ${escapeHtml(subjData.lastTestScore.scopeLabel || '')} · ${escapeHtml(subjData.lastTestScore.updatedAt)}`
+        : `Доступны все вопросы предмета (${allTests.length}) по всем разделам`;
+
+      const resultBannerHtml = session.submitted && session.score
+        ? `<div class="result-banner">
+             <div>
+               <div style="font-size: 16px; font-weight: 800;">
+                 Результат (${escapeHtml(session.score.scopeLabel || activeSectionLabel)}): ${session.score.correct} из ${session.score.total} (${session.score.percent}%)
+               </div>
+               <div style="font-size: 13px; color: var(--text-muted); margin-top: 2px;">
+                 ${session.score.percent >= 70 ? 'Отличный результат! Разбор и пояснения доступны под каждым вопросом.' : 'Обратите внимание на пояснения к ошибкам и попробуйте пройти раздел ещё раз.'}
+               </div>
+             </div>
+             <button type="button" class="btn-primary" id="retakeQuizBtn">Пройти заново</button>
+           </div>`
+        : '';
+
+      const testSectionChips = [
+        `<button type="button" class="sec-btn ${state.testSection === 'ALL' ? 'active' : ''}" data-test-section="ALL">Все разделы (${allTests.length})</button>`,
+        ...subjectSections.map(sec => {
+          const cnt = allTests.filter(t => t.section === sec).length;
+          return `<button type="button" class="sec-btn ${state.testSection === sec ? 'active' : ''}" data-test-section="${escapeHtml(sec)}">${escapeHtml(sec)} (${cnt})</button>`;
+        })
+      ].join('');
+
+      const questionsHtml = visibleTests.map((item, idxPos) => {
+        const chosen = session.answers[item.id];
+        const hasChosen = typeof chosen === 'number';
+        const showFeedback = session.submitted || hasChosen;
+
+        const optsHtml = item.opts.map((optText, idx) => {
+          let cls = 'quiz-opt';
+          if (showFeedback) {
+            if (idx === item.ans) cls += ' correct';
+            else if (chosen === idx) cls += ' wrong';
+          } else if (chosen === idx) {
+            cls += ' selected';
+          }
+          return `
+            <button type="button" class="${cls}" data-quiz-qid="${item.id}" data-quiz-opt="${idx}" ${session.submitted ? 'disabled' : ''}>
+              <span><strong>${String.fromCharCode(65 + idx)}.</strong></span>
+              <span>${escapeHtml(optText)}</span>
+            </button>
+          `;
+        }).join('');
+
+        const expHtml = showFeedback
+          ? `<div class="quiz-explain"><strong>${chosen === item.ans ? '✓ Верно!' : '✕ Неверно.'}</strong> ${escapeHtml(item.exp)}</div>`
+          : '';
+
+        return `
+          <article class="quiz-item">
+            <div class="q-meta">
+              <span class="q-num">Вопрос ${idxPos + 1} из ${visibleTests.length} · № ${item.num}</span>
+              <span class="q-sec-tag">${escapeHtml(item.section)}</span>
+            </div>
+            <h3 class="quiz-q-text">${escapeHtml(item.q)}</h3>
+            <div class="quiz-options">${optsHtml}</div>
+            ${expHtml}
+          </article>
+        `;
+      }).join('');
+
+      container.innerHTML = `
+        <div class="panel-card">
+          <div class="test-header-bar">
+            <div>
+              <h2 style="margin: 0 0 4px; font-size: 18px;">Тесты по всем вопросам · ${escapeHtml(SUBJECTS_META[state.subject].shortName)}</h2>
+              <div style="font-size: 13px; color: var(--text-muted);">${lastResultText}</div>
+            </div>
+            <div class="btn-row">
+              <span class="timer-badge" id="quizTimerBadge">⏱ ${formatTimer(session.secondsLeft)}</span>
+              <button type="button" class="btn-secondary" id="toggleQuizTimerBtn">${session.timerRunning ? 'Пауза' : 'Старт'}</button>
+              <button type="button" class="btn-secondary" id="shuffleTestsBtn">🎲 Перемешать случайно</button>
+              <button type="button" class="btn-secondary" id="restartQuizBtn">Сбросить ответы</button>
+              <button type="button" class="btn-primary" id="submitQuizBtn" ${session.submitted || !visibleTests.length ? 'disabled' : ''}>Проверить результат</button>
+            </div>
+          </div>
+
+          <div class="sections-wrap" role="group" aria-label="Разделы для тестирования">
+            ${testSectionChips}
+          </div>
+
+          <div class="section-stats-bar">
+            <span>Текущий раздел: <strong>${escapeHtml(activeSectionLabel)}</strong></span>
+            <span>Счёт: <strong>${correctInView} / ${answeredInView}</strong> (всего в разделе: <strong>${visibleTests.length}</strong>)</span>
+          </div>
+        </div>
+
+        ${resultBannerHtml}
+        <div>${questionsHtml || '<div class="empty-state">В выбранном разделе пока нет тестов.</div>'}</div>
+      `;
+
+      updateQuizTimerBadgeOnly();
+
+      const toggleQuizTimerBtn = document.getElementById('toggleQuizTimerBtn');
+      if (toggleQuizTimerBtn) {
+        toggleQuizTimerBtn.addEventListener('click', () => {
+          if (state.quizSession.submitted) return;
+          state.quizSession.timerRunning = !state.quizSession.timerRunning;
+          saveState();
+          render();
+        });
+      }
+
+      const shuffleBtn = document.getElementById('shuffleTestsBtn');
+      if (shuffleBtn) shuffleBtn.addEventListener('click', shuffleTestsRandomly);
+
+      container.querySelectorAll('[data-test-section]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.testSection = btn.dataset.testSection;
+          state.quizSession.submitted = false;
+          state.quizSession.score = null;
+          saveState();
+          render();
+        });
+      });
+
+      container.querySelectorAll('.quiz-opt').forEach(btn => {
+        btn.addEventListener('click', () => {
+          if (state.quizSession.submitted) return;
+          const qid = btn.dataset.quizQid;
+          const optIdx = Number(btn.dataset.quizOpt);
+          state.quizSession.answers[qid] = optIdx;
+          saveState();
+          render();
+        });
+      });
+
+      const submitBtn = document.getElementById('submitQuizBtn');
+      if (submitBtn) submitBtn.addEventListener('click', () => submitQuiz(false));
+
+      const restartBtn = document.getElementById('restartQuizBtn');
+      if (restartBtn) restartBtn.addEventListener('click', resetQuizForCurrentSubject);
+
+      const retakeBtn = document.getElementById('retakeQuizBtn');
+      if (retakeBtn) retakeBtn.addEventListener('click', resetQuizForCurrentSubject);
+    }
+
+    function generateExamTicketIds() {
+      const questions = getCurrentQuestions();
+      const bySection = new Map();
+      questions.forEach(q => {
+        if (!bySection.has(q.section)) bySection.set(q.section, []);
+        bySection.get(q.section).push(q);
+      });
+
+      const sectionPools = Array.from(bySection.values());
+      const picked = [];
+      const usedIds = new Set();
+
+      for (let i = 0; i < sectionPools.length && picked.length < 3; i++) {
+        const pool = sectionPools[i];
+        const candidate = pool[Math.floor(Math.random() * pool.length)];
+        if (candidate && !usedIds.has(candidate.id)) {
+          picked.push(candidate);
+          usedIds.add(candidate.id);
+        }
+      }
+
+      while (picked.length < 3 && picked.length < questions.length) {
+        const candidate = questions[Math.floor(Math.random() * questions.length)];
+        if (candidate && !usedIds.has(candidate.id)) {
+          picked.push(candidate);
+          usedIds.add(candidate.id);
+        }
+      }
+
+      return picked.map(q => q.id);
+    }
+
+    function generateExamTestIds() {
+      const tests = getCurrentTests();
+      const shuffled = [...tests].sort(() => Math.random() - 0.5);
+      return shuffled.slice(0, Math.min(10, shuffled.length)).map(t => t.id);
+    }
+
+    function createFreshExamSession() {
+      return {
+        ticketQuestionIds: generateExamTicketIds(),
+        testQuestionIds: generateExamTestIds(),
+        answers: {},
+        revealedTheoryIds: [],
+        submitted: false,
+        secondsLeft: EXAM_DURATION_SEC,
+        timerRunning: true,
+        score: null,
+        createdAt: new Date().toLocaleTimeString('ru-RU', { hour: '2-digit', minute: '2-digit' })
+      };
+    }
+
+    function submitExamSession(autoByTimeout = false) {
+      const allTests = getCurrentTests();
+      const examTests = state.examSession.testQuestionIds
+        .map(id => allTests.find(t => t.id === id))
+        .filter(Boolean);
+
+      let correct = 0;
+      examTests.forEach(item => {
+        if (state.examSession.answers[item.id] === item.ans) {
+          correct += 1;
+        }
+      });
+
+      const total = examTests.length;
+      const percent = total ? Math.round((correct / total) * 100) : 0;
+      const ticketCount = state.examSession.ticketQuestionIds.length;
+      const revealedCount = state.examSession.revealedTheoryIds.length;
+
+      state.examSession.submitted = true;
+      state.examSession.timerRunning = false;
+      state.examSession.score = { correct, total, percent, ticketCount, revealedCount };
+      clearInterval(examTimerInterval);
+      saveState();
+      render();
+      showToast(
+        autoByTimeout
+          ? 'Время экзамена (20 мин) вышло — итоги подведены'
+          : `Экзамен завершён: тесты ${correct}/${total} (${percent}%)`
+      );
+    }
+
+    function renderExamMode(container) {
+      const subjData = getCurrentSubjectData();
+      const questions = getCurrentQuestions();
+      const allTests = getCurrentTests();
+      const learnedSet = new Set(subjData.learnedIds);
+
+      if (
+        !state.examSession.ticketQuestionIds.length ||
+        !state.examSession.testQuestionIds.length
+      ) {
+        state.examSession = createFreshExamSession();
+        saveState();
+      }
+
+      const exam = state.examSession;
+      const revealedSet = new Set(exam.revealedTheoryIds);
+
+      const ticketQuestions = exam.ticketQuestionIds
+        .map(id => questions.find(q => q.id === id))
+        .filter(Boolean);
+
+      const examTests = exam.testQuestionIds
+        .map(id => allTests.find(t => t.id === id))
+        .filter(Boolean);
+
+      const answeredCount = examTests.filter(t => typeof exam.answers[t.id] === 'number').length;
+
+      const summaryBannerHtml = exam.submitted && exam.score
+        ? `<div class="result-banner">
+             <div>
+               <div style="font-size: 16px; font-weight: 800;">
+                 Итоговая сводка экзамена: тесты ${exam.score.correct} из ${exam.score.total} (${exam.score.percent}%) · Билет: ${exam.score.ticketCount} вопроса
+               </div>
+               <div style="font-size: 13px; color: var(--text-muted); margin-top: 2px;">
+                 Сверено с теорией: ${exam.score.revealedCount} из ${exam.score.ticketCount} вопросов билета. Нажмите «Новый экзамен» для формирования нового комплекта.
+               </div>
+             </div>
+             <button type="button" class="btn-primary" id="newExamRetakeBtn">Новый экзамен</button>
+           </div>`
+        : '';
+
+      const ticketCardsHtml = ticketQuestions.map((q, index) => {
+        const isLearned = learnedSet.has(q.id);
+        const isRevealed = revealedSet.has(q.id) || exam.submitted;
+        const noteText = subjData.notes[q.id] || '';
+        const customTheory = subjData.customTheories[q.id];
+        const theoryHtml = customTheory && customTheory.trim()
+          ? `<div class="q-theory">${escapeHtml(customTheory).replace(/\n/g, '<br>')}</div>`
+          : `<div class="q-theory">${q.theory}</div>`;
+
+        return `
+          <article class="q-card ${isLearned ? 'learned' : ''}">
+            <div class="q-card-header">
+              <div>
+                <div class="q-meta">
+                  <span class="q-num">Вопрос билета № ${index + 1} · База № ${q.num}</span>
+                  <span class="q-sec-tag">${escapeHtml(q.section)}</span>
+                </div>
+                <h3 class="q-title">${escapeHtml(q.title)}</h3>
+              </div>
+              <div class="q-actions">
+                <button type="button" class="action-pill ${isLearned ? 'learned-active' : ''}" data-exam-learned="${q.id}">
+                  <span>${isLearned ? '✓ Изучено' : '○ Изучить'}</span>
+                </button>
+                <button type="button" class="action-pill" data-exam-reveal="${q.id}">
+                  <span>${isRevealed ? 'Скрыть ответ' : 'Сверить с теорией'}</span>
+                </button>
+              </div>
+            </div>
+            ${isRevealed ? `
+              <div class="q-body">
+                ${theoryHtml}
+                ${noteText.trim() ? `<div class="note-box"><div class="note-box-title">Личная заметка</div><div>${escapeHtml(noteText).replace(/\n/g, '<br>')}</div></div>` : ''}
+              </div>
+            ` : ''}
+          </article>
+        `;
+      }).join('');
+
+      const examTestsHtml = examTests.map((item, idxPos) => {
+        const chosen = exam.answers[item.id];
+        const optsHtml = item.opts.map((optText, idx) => {
+          let cls = 'quiz-opt';
+          if (exam.submitted) {
+            if (idx === item.ans) cls += ' correct';
+            else if (chosen === idx) cls += ' wrong';
+          } else if (chosen === idx) {
+            cls += ' selected';
+          }
+          return `
+            <button type="button" class="${cls}" data-exam-qid="${item.id}" data-exam-opt="${idx}" ${exam.submitted ? 'disabled' : ''}>
+              <span><strong>${String.fromCharCode(65 + idx)}.</strong></span>
+              <span>${escapeHtml(optText)}</span>
+            </button>
+          `;
+        }).join('');
+
+        const expHtml = exam.submitted
+          ? `<div class="quiz-explain"><strong>Пояснение:</strong> ${escapeHtml(item.exp)}</div>`
+          : '';
+
+        return `
+          <article class="quiz-item">
+            <div class="q-meta">
+              <span class="q-num">Тест № ${idxPos + 1} из ${examTests.length}</span>
+              <span class="q-sec-tag">${escapeHtml(item.section)}</span>
+            </div>
+            <h3 class="quiz-q-text">${escapeHtml(item.q)}</h3>
+            <div class="quiz-options">${optsHtml}</div>
+            ${expHtml}
+          </article>
+        `;
+      }).join('');
+
+      container.innerHTML = `
+        <div class="panel-card">
+          <div class="ticket-meta">
+            <div>
+              <h2 style="margin: 0 0 4px; font-size: 18px;">Классический режим экзамена · ${escapeHtml(SUBJECTS_META[state.subject].shortName)}</h2>
+              <div style="font-size: 13px; color: var(--text-muted);">
+                ${ticketQuestions.length} вопроса из разных разделов + ${examTests.length} тестовых заданий (из всех ${allTests.length} вопросов) · Отвечено тестов: ${answeredCount}/${examTests.length} · Сформирован в ${escapeHtml(exam.createdAt || '')}
+              </div>
+            </div>
+            <div class="btn-row">
+              <span class="timer-badge" id="examTimerBadge">⏱ ${formatTimer(exam.secondsLeft)}</span>
+              <button type="button" class="btn-secondary" id="toggleExamTimerBtn">${exam.timerRunning ? 'Пауза' : 'Старт'}</button>
+              <button type="button" class="btn-secondary" id="resetExamTimerBtn">Сброс 20:00</button>
+              <button type="button" class="btn-secondary" id="newExamTicketBtn">🎲 Случайный билет</button>
+              <button type="button" class="btn-primary" id="finishExamBtn" ${exam.submitted ? 'disabled' : ''}>Подвести итоги экзамена</button>
+            </div>
+          </div>
+          <div style="font-size: 13.5px; color: var(--text-muted);">
+            Ответьте на 3 вопроса билета (используйте «Сверить с теорией» для самопроверки) и выполните 10 тестовых заданий до истечения 20-минутного таймера.
+          </div>
+        </div>
+
+        ${summaryBannerHtml}
+
+        <h3 style="margin: 0 0 10px; font-size: 16px;">Часть 1. Вопросы билета (${ticketQuestions.length} из разных разделов)</h3>
+        <div class="cards-grid" style="margin-bottom: 22px;">${ticketCardsHtml}</div>
+
+        <h3 style="margin: 0 0 10px; font-size: 16px;">Часть 2. Тестовые задания экзамена (${examTests.length})</h3>
+        <div>${examTestsHtml}</div>
+      `;
+
+      updateExamTimerBadgeOnly();
+
+      const toggleExamTimerBtn = document.getElementById('toggleExamTimerBtn');
+      if (toggleExamTimerBtn) {
+        toggleExamTimerBtn.addEventListener('click', () => {
+          if (state.examSession.submitted) return;
+          state.examSession.timerRunning = !state.examSession.timerRunning;
+          saveState();
+          render();
+        });
+      }
+
+      const resetExamTimerBtn = document.getElementById('resetExamTimerBtn');
+      if (resetExamTimerBtn) {
+        resetExamTimerBtn.addEventListener('click', () => {
+          state.examSession.secondsLeft = EXAM_DURATION_SEC;
+          state.examSession.timerRunning = !state.examSession.submitted;
+          saveState();
+          render();
+          showToast('Таймер экзамена сброшен на 20:00');
+        });
+      }
+
+      const newExamBtn = document.getElementById('newExamTicketBtn');
+      if (newExamBtn) {
+        newExamBtn.addEventListener('click', () => {
+          state.examSession = createFreshExamSession();
+          saveState();
+          render();
+          showToast('Выдан случайный экзаменационный билет и набор тестов на 20 минут');
+        });
+      }
+
+      const retakeExamBtn = document.getElementById('newExamRetakeBtn');
+      if (retakeExamBtn) {
+        retakeExamBtn.addEventListener('click', () => {
+          state.examSession = createFreshExamSession();
+          saveState();
+          render();
+          showToast('Новый экзамен запущен');
+        });
+      }
+
+      const finishExamBtn = document.getElementById('finishExamBtn');
+      if (finishExamBtn) {
+        finishExamBtn.addEventListener('click', () => submitExamSession(false));
+      }
+
+      container.querySelectorAll('[data-exam-learned]').forEach(btn => {
+        btn.addEventListener('click', () => toggleLearned(btn.dataset.examLearned));
+      });
+
+      container.querySelectorAll('[data-exam-reveal]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const qid = btn.dataset.examReveal;
+          const idx = state.examSession.revealedTheoryIds.indexOf(qid);
+          if (idx >= 0) {
+            state.examSession.revealedTheoryIds.splice(idx, 1);
+          } else {
+            state.examSession.revealedTheoryIds.push(qid);
+          }
+          saveState();
+          render();
+        });
+      });
+
+      container.querySelectorAll('[data-exam-qid]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          if (state.examSession.submitted) return;
+          const qid = btn.dataset.examQid;
+          const optIdx = Number(btn.dataset.examOpt);
+          state.examSession.answers[qid] = optIdx;
+          saveState();
+          render();
+        });
+      });
+    }
+
+    /* ========================================================================
+       6. СОБЫТИЯ, ПРАВКА ТЕОРИИ И ЗАМЕТОК, МОДАЛКА СБРОСА И ТОСТ
+       ======================================================================== */
+    function toggleLearned(questionId) {
+      const subjData = getCurrentSubjectData();
+      const idx = subjData.learnedIds.indexOf(questionId);
+      if (idx >= 0) {
+        subjData.learnedIds.splice(idx, 1);
+      } else {
+        subjData.learnedIds.push(questionId);
+      }
+      saveState();
+      render();
+    }
+
+    function bindTheoryEvents() {
+      const searchInput = document.getElementById('searchInput');
+      if (searchInput) {
+        searchInput.addEventListener('input', (e) => {
+          state.search = e.target.value;
+          saveState();
+          render();
+          const updatedInput = document.getElementById('searchInput');
+          if (updatedInput) {
+            updatedInput.focus();
+            const len = updatedInput.value.length;
+            updatedInput.setSelectionRange(len, len);
+          }
+        });
+      }
+
+      document.querySelectorAll('.chip-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.filter = btn.dataset.filter;
+          saveState();
+          render();
+        });
+      });
+
+      document.querySelectorAll('.sec-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.section = btn.dataset.section;
+          saveState();
+          render();
+        });
+      });
+
+      document.querySelectorAll('[data-toggle-learned]').forEach(btn => {
+        btn.addEventListener('click', () => toggleLearned(btn.dataset.toggleLearned));
+      });
+
+      document.querySelectorAll('[data-toggle-expand]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const qid = btn.dataset.toggleExpand;
+          const idx = state.expandedIds.indexOf(qid);
+          if (idx >= 0) {
+            state.expandedIds.splice(idx, 1);
+          } else {
+            state.expandedIds.push(qid);
+          }
+          saveState();
+          render();
+        });
+      });
+
+      document.querySelectorAll('[data-open-edit-theory]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const qid = btn.dataset.openEditTheory;
+          if (!state.expandedIds.includes(qid)) state.expandedIds.push(qid);
+          state.editingTheoryId = qid;
+          state.editingNoteId = null;
+          saveState();
+          render();
+        });
+      });
+
+      document.querySelectorAll('[data-open-edit-note]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const qid = btn.dataset.openEditNote;
+          if (!state.expandedIds.includes(qid)) state.expandedIds.push(qid);
+          state.editingNoteId = qid;
+          state.editingTheoryId = null;
+          saveState();
+          render();
+        });
+      });
+
+      document.querySelectorAll('[data-save-theory]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const qid = btn.dataset.saveTheory;
+          const ta = document.getElementById(`theoryTextarea-${qid}`);
+          if (ta) {
+            getCurrentSubjectData().customTheories[qid] = ta.value;
+            state.editingTheoryId = null;
+            saveState();
+            render();
+            showToast('Ответ сохранён в localStorage');
+          }
+        });
+      });
+
+      document.querySelectorAll('[data-revert-theory]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const qid = btn.dataset.revertTheory;
+          delete getCurrentSubjectData().customTheories[qid];
+          state.editingTheoryId = null;
+          saveState();
+          render();
+          showToast('Восстановлен исходный текст ответа');
+        });
+      });
+
+      document.querySelectorAll('[data-save-note]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const qid = btn.dataset.saveNote;
+          const ta = document.getElementById(`noteTextarea-${qid}`);
+          if (ta) {
+            const val = ta.value.trim();
+            if (val) {
+              getCurrentSubjectData().notes[qid] = ta.value;
+            } else {
+              delete getCurrentSubjectData().notes[qid];
+            }
+            state.editingNoteId = null;
+            saveState();
+            render();
+            showToast('Заметка сохранена');
+          }
+        });
+      });
+
+      document.querySelectorAll('[data-cancel-edit]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.editingTheoryId = null;
+          state.editingNoteId = null;
+          saveState();
+          render();
+        });
+      });
+
+      document.querySelectorAll('[data-jump-num]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const targetNum = Number(btn.dataset.jumpNum);
+          const targetQ = getCurrentQuestions().find(item => item.num === targetNum);
+          if (!targetQ) return;
+          state.section = 'ALL';
+          state.filter = 'all';
+          state.search = '';
+          if (!state.expandedIds.includes(targetQ.id)) {
+            state.expandedIds.push(targetQ.id);
+          }
+          saveState();
+          render();
+          const cardEl = document.getElementById(`card-${targetQ.id}`);
+          if (cardEl) {
+            cardEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          }
+          showToast(`Переход к вопросу № ${targetNum}`);
+        });
+      });
+    }
+
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      toast.textContent = message;
+      toast.classList.add('show');
+      clearTimeout(showToast._timer);
+      showToast._timer = setTimeout(() => {
+        toast.classList.remove('show');
+      }, 2400);
+    }
+
+    function initGlobalEvents() {
+      document.querySelectorAll('.subject-tab').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const nextSubj = btn.dataset.subject;
+          if (nextSubj === state.subject) return;
+          state.subject = nextSubj;
+          state.section = 'ALL';
+          state.testSection = 'ALL';
+          state.filter = 'all';
+          state.search = '';
+          state.editingTheoryId = null;
+          state.editingNoteId = null;
+          saveState();
+          render();
+        });
+      });
+
+      document.querySelectorAll('.mode-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.mode = btn.dataset.mode;
+          saveState();
+          render();
+        });
+      });
+
+      document.getElementById('themeToggleBtn').addEventListener('click', () => {
+        state.theme = state.theme === 'dark' ? 'light' : 'dark';
+        saveState();
+        applyThemeAndSubject();
+      });
+
+      const modal = document.getElementById('confirmModal');
+      document.getElementById('resetSubjectBtn').addEventListener('click', () => {
+        if (isScheduleTab()) return;
+        const meta = SUBJECTS_META[state.subject];
+        document.getElementById('modalTitle').textContent = `Сбросить данные · ${meta.shortName}?`;
+        document.getElementById('modalText').textContent =
+          `Будут удалены отметки об изучении, отредактированные ответы, личные заметки и результаты тестов только для предмета «${meta.fullName}».`;
+        modal.classList.add('open');
+      });
+
+      document.getElementById('modalCancelBtn').addEventListener('click', () => {
+        modal.classList.remove('open');
+      });
+
+      document.getElementById('modalConfirmBtn').addEventListener('click', () => {
+        if (isScheduleTab()) return;
+        state.perSubject[state.subject] = createDefaultSubjectState();
+        state.editingTheoryId = null;
+        state.editingNoteId = null;
+        state.testSection = 'ALL';
+        resetQuizForCurrentSubject();
+        modal.classList.remove('open');
+        showToast(`Данные по предмету «${SUBJECTS_META[state.subject].shortName}» сброшены`);
+      });
+
+      modal.addEventListener('click', (e) => {
+        if (e.target === modal) modal.classList.remove('open');
+      });
+    }
+
+    /* ========================================================================
+       7. ИНИЦИАЛИЗАЦИЯ
+       ======================================================================== */
+    window.addEventListener('DOMContentLoaded', () => {
+      initGlobalEvents();
+      render();
+    });
+  </script>
+</body>
+</html>
